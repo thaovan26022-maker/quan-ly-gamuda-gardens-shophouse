@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GG Shophouse V4 · Gamuda Gardens</title>
+<title>GG Shophouse · Gamuda Gardens</title>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0f1830,#e8ecf5);--mute:light-dark(#5a6378,#a3adc4);
@@ -356,7 +356,7 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
 .note summary{font-size:12px}
 .note details{flex:1}
 .note>.tag{font-size:0;background:none;color:var(--r);padding:0}
-.note>.tag:after{content:"V4 · Minh họa";font-size:12px;background:var(--rl);border-radius:16px;padding:4px 6px}
+.note>.tag:after{content:"Minh họa";font-size:12px;background:var(--rl);border-radius:16px;padding:4px 6px}
 .note summary:after{margin-left:7px}
 #actions button{padding-inline:6px}
 }
@@ -407,6 +407,176 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
  .aboutHero,.aboutSteps,.aboutNumbers,.aboutSource{break-inside:avoid}
  .aboutHero{grid-template-columns:1fr 1fr}
 }
+#menu{display:none}
+.home main{padding-top:0}
+.home .note{width:100%;margin-top:20px}
+.home .tabs a[aria-current]{position:relative;border-bottom-color:transparent;font-weight:700}
+.home .tabs a[aria-current]:after{content:"";position:absolute;inset:auto 0 -4px;height:4px;background:#ef3342;transform-origin:left}
+.school,.eyebrow,.credits,.cta,#showcase figcaption,.arrows{display:flex;align-items:center}
+.school{padding:22px 0;gap:20px;color:var(--mute);border-bottom:1px solid var(--line)}
+.school strong{text-transform:uppercase;letter-spacing:.6px;color:var(--g);font-size:15px}
+.school span{border-left:1px solid var(--line);padding-left:20px}
+.school small{margin-left:auto;font-size:14px}
+.front{display:grid;grid-template-columns:54% 41.5%;gap:4.5%;align-items:center;margin:clamp(30px,3vw,46px) 0}
+.eyebrow{text-transform:uppercase;color:#bd1e30;font-size:clamp(13px,1vw,16px);letter-spacing:1.1px;gap:14px;font-weight:700}
+.eyebrow:before{content:"";width:42px;height:3px;background:var(--r)}
+.eyebrow span{color:var(--mute)}.eyebrow span:before{content:"·";margin-right:14px;color:#8191ad}
+#aboutTitle{font-size:clamp(23px,2.52vw,40px);line-height:1.235;letter-spacing:-.032em;margin:clamp(20px,2vw,32px) 0;text-wrap:initial;color:var(--nb)}
+#aboutTitle span{display:block}
+.credits{border-top:1px solid var(--line);padding-top:22px;color:var(--mute);font-size:clamp(14px,1.06vw,17px)}
+.credits div+div{border-left:1px solid var(--line);padding-left:4.5%;margin-left:4.5%}
+.credits strong{display:block;color:var(--ink);margin-top:4px;font-size:clamp(16px,1.43vw,23px);letter-spacing:-.45px}
+.cta{gap:24px;margin-top:clamp(25px,2.4vw,40px)}
+#startDemo{margin:0;font-size:clamp(16px,1.13vw,18px);padding:14px 20px}
+#startDemo:after{content:"→";margin-left:18px}
+#learn{border:0;color:var(--g);font-weight:650;padding-inline:4px}
+#learn:hover{text-decoration:underline}
+#showcase{position:relative;margin:0;align-self:stretch;min-height:420px}
+#slides{position:absolute;inset:0 0 8%;overflow:hidden;background:#eaf0fb;border-radius:14px}
+#slides img{width:100%;height:100%;position:absolute;inset:0;opacity:0;object-fit:cover;object-position:50% 46%;transition:opacity .72s}
+#slides .show{opacity:1}
+.photoLabel,#pauseSlide{position:absolute;top:20px;color:white;background:#102449e8;border-radius:30px;border:none;display:flex;align-items:center;font-size:14px;font-weight:600}
+.photoLabel{left:20px;height:40px;padding:0 16px}
+.photoLabel:before{content:"";border-radius:100%;width:8px;height:8px;background:#ff5364;margin-right:10px}
+#pauseSlide{right:18px;width:42px;height:42px;justify-content:center;padding:0}
+#showcase figcaption{position:absolute;bottom:2%;left:-6%;width:85%;justify-content:space-between;gap:6px;border-radius:12px;background:white;border:1px solid #e1e6ee;box-shadow:0 9px 27px #102a5926;padding:clamp(15px,1.62vw,26px) 4.4%}
+#showcase figcaption:before{content:"";position:absolute;left:0;width:5px;background:var(--r);height:57%;border-radius:2px}
+#caption strong{font-size:clamp(18px,1.5vw,24px);color:var(--g);letter-spacing:-.55px}
+#caption small{display:block;margin-top:7px;font-size:clamp(13px,1vw,16px);color:var(--mute)}
+.arrows{position:absolute;right:0;bottom:5%;gap:9px}
+.arrows button{padding:0;width:clamp(35px,2.8vw,44px);min-height:0;aspect-ratio:1;box-shadow:0 4px 12px #102a5926;border-radius:50%;font-size:21px;color:var(--g)}
+.aboutNumbers .kpi{display:flex;gap:18px;align-items:center;padding:22px 14px}
+.aboutNumbers .kpi b{font-size:clamp(32px,2.55vw,41px);color:var(--g)}
+.aboutNumbers .kpi span{font-size:clamp(15px,1.2vw,19px)}
+#process{scroll-margin-top:22px}
+@keyframes reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes floatCard{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+.home .tabs a[aria-current]:after,.eyebrow:before{animation:grow .68s ease-out both}
+.school,#showcase,.eyebrow,#aboutTitle span,.credits,.cta,.aboutNumbers{animation:reveal .72s cubic-bezier(.2,.75,.25,1) both}
+#aboutTitle span:nth-child(1){animation-delay:.12s}
+#aboutTitle span:nth-child(2){animation-delay:.18s}
+#aboutTitle span:nth-child(3){animation-delay:.24s}
+#aboutTitle span:nth-child(4){animation-delay:.30s}
+#aboutTitle span:nth-child(5){animation-delay:.36s}
+#aboutTitle span:nth-child(6){animation-delay:.42s}
+.credits{animation-delay:.48s}.cta{animation-delay:.58s}.aboutNumbers{animation-delay:.72s}
+#showcase figcaption{animation:floatCard 4.15s ease-in-out infinite}
+#showcase:hover figcaption,#showcase:focus-within figcaption{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){#slides img{transition:none}}
+@media(min-width:1400px){
+.home .topin,.home main,.home .tabs{width:87.5%;max-width:1400px}
+.home .tabs a{font-size:clamp(16px,1.13vw,18px);padding-inline:1.2vw}
+.home .topin{min-height:92px}.home .tabs a{height:61px}
+}
+@media(max-width:1200px){
+#showcase figcaption{bottom:0;width:98%;left:1%}.arrows{bottom:28%;right:12px}
+.credits div+div{margin-left:3%;padding-left:3%}
+}
+@media(max-width:950px){
+.front{display:block}.copy{max-width:700px;margin:auto}#aboutTitle{font-size:clamp(25px,4.9vw,36px)}
+#showcase{max-width:700px;margin:24px auto 0;min-height:0;height:390px}
+.school{gap:10px}.school span{padding-left:10px}
+.school small{display:none}
+#showcase figcaption{width:90%;left:5%;padding:16px 20px}
+.arrows{bottom:31%;gap:14px}.arrows button{width:44px}
+.aboutNumbers .kpi{display:block;text-align:center;padding:10px 4px}
+.aboutNumbers .kpi span{display:block;font-size:14px}
+.board{grid-template-columns:1fr;overflow:visible}.case{font-size:16px}
+.case .acts button,.case .acts select{min-height:44px}
+}
+.hand body{width:100%;max-width:480px;margin:auto;box-shadow:0 0 24px #102a5914}
+.hand .dlg .box,.hand dialog{max-width:min(94vw,460px)}
+.hand .tabs,.hand main,.hand .topin{max-width:100%}
+@media(max-width:720px){
+#menu{display:flex;align-items:center;justify-content:center;width:44px;padding:0;border:none;background:transparent;color:white}
+.topin,.home .topin{display:grid;grid-template-columns:1fr 44px;width:92%;gap:8px;min-height:86px}
+.topin h1{font-size:clamp(15px,4vw,18px);letter-spacing:-.45px}
+.brand{gap:12px}.logo{width:clamp(42px,14vw,64px)}
+.sub{font-size:0}.sub:after{content:"Gamuda Gardens";font-size:12px}
+#account{display:none;grid-column:1/-1}
+.menuOpen #account{display:flex}
+#account label{display:block}
+#account select{font-size:16px;min-height:44px}
+.menuOpen nav{position:static}
+.menuOpen .tabs{display:grid;grid-template-columns:1fr 1fr;padding:8px}
+.menuOpen .tabs a{font-size:14px;white-space:normal;height:auto;min-height:48px}
+.home .tabs,.tabs{width:100%}
+.home .tabs a,.tabs a{padding-inline:14px;height:47px;font-size:14px}
+main,.home main{width:91%}
+.home main{padding-top:0}
+.school{padding:17px 0;display:block;line-height:1.5}
+.school strong{display:block;font-size:clamp(11px,3vw,14px);letter-spacing:.2px}
+.school span{padding:0;border:none;font-size:13px}
+.front{margin:22px 0 30px}
+.eyebrow{font-size:clamp(9px,2.55vw,12px);letter-spacing:.5px;gap:8px}
+.eyebrow:before{width:22px;height:2px}.eyebrow span:before{margin-right:8px}
+#aboutTitle{font-size:clamp(20px,5.85vw,28px);line-height:1.29;margin:21px 0}
+#aboutTitle span{display:inline}
+.credits{display:grid;padding-top:13px;gap:7px}
+.credits div,.credits div+div{display:flex;justify-content:space-between;align-items:baseline;padding:0;margin:0;border:0;gap:6px;font-size:clamp(12px,3.26vw,14px)}
+.credits strong{font-size:clamp(13px,3.65vw,16px);margin:0}
+.cta{margin-top:19px;display:block}
+#startDemo{display:block;text-align:center;font-size:16px;padding:12px}
+#learn{display:block;margin:0 auto;font-size:14px}
+#showcase{height:clamp(242px,59vw,320px);margin-top:2px}
+#slides{bottom:12%}
+.photoLabel,#pauseSlide{top:11px;font-size:11px;min-height:32px;height:32px}
+.photoLabel{left:11px;padding:0 12px}
+.arrows{bottom:36%;left:8px;right:8px;justify-content:space-between}
+.arrows button{background:#102449c7;color:white;border:0;width:40px}
+#showcase figcaption{width:94%;left:3%;padding:13px 4%}
+#caption strong{font-size:17px}#caption small{font-size:clamp(10px,2.82vw,13px);margin-top:4px}
+#aboutOpen{padding-inline:8px;font-size:13px}
+.aboutNumbers .kpi span{font-size:12px}
+.aboutNumbers .kpi b{font-size:24px}
+.aboutNumbers .kpi{padding:11px 2px}
+#directory .filters{grid-template-columns:1fr 1fr}
+#pick{display:block}
+#s-kpi{grid-template-columns:repeat(5,1fr);overflow:visible}
+#s-kpi .kpi{padding-inline:3px}.kpi span{overflow-wrap:anywhere}
+.dlg .form{gap:5px}.dlg .box{padding:12px}
+#viewer{width:96%;padding:9px}.viewerBar{font-size:13px}.viewerBar button{padding:6px 9px}
+.phone{border-width:4px}.phone .in{padding:10px}
+.seg button{font-size:13px}.panel{padding:13px}.shot,.tile{overflow-wrap:anywhere}
+#v-ho-so dl{grid-template-columns:34% 1fr}
+.expanded #workspace{max-width:480px;margin:auto}
+}
+@media print{
+*{animation:none!important;transition:none!important}
+.front{display:grid;grid-template-columns:54% 42%;margin:12px 0;break-inside:avoid}
+#aboutTitle{font-size:18pt}
+#showcase{height:300px;width:100%}
+#showcase figcaption{width:100%;left:0}
+.cta,.arrows,#pauseSlide,#aboutOpen,.note{display:none!important}
+#s-kpi{overflow:visible}.board{display:block}
+}
+@media(max-width:720px){
+ #aboutTitle span:nth-child(-n+2),#aboutTitle span:nth-child(6){display:block}
+ #aboutTitle{font-size:clamp(18px,5.82vw,28px);text-wrap:pretty}
+ .eyebrow{letter-spacing:.28px}
+ #showcase{margin-top:0}
+ #learn{min-height:41px}
+ #s-kpi .kpi b{font-size:21px}
+ #v-thong-ke .bars .br{grid-template-columns:minmax(0,46%) 1fr 2.5em}
+ .role select{max-width:58%}
+ .topin .brand .sub{display:block}
+ .note{display:flex;flex-wrap:wrap}
+ #v-gioi-thieu .note{justify-content:space-between}
+ .modes button{white-space:normal}
+ .dlg .box button{font-size:14px}
+ #toOverview{min-height:44px}
+}
+@media(max-width:360px){
+ .credits div{font-size:11.5px}.credits div strong{font-size:12.5px}
+ .credits div+div{font-size:11.5px}
+ #aboutOpen{font-size:12px;padding:4px}
+ #caption small{font-size:10px}
+ .eyebrow{letter-spacing:0}
+}
+@media print{.hand body{max-width:none;box-shadow:none}.home main{width:100%}#account,#menu{display:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -416,7 +586,7 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
 <svg class="logo" aria-hidden="true" viewBox="0 0 113 54" width="84" height="46"><path fill="none" stroke="#fff" stroke-width="4.2" d="M2 48H76V16M12 48V5H101V48H111M12 16H95"/><path fill="#ef3342" d="M81 23L95 18V48L81 43Z"/></svg>
 <div><h1>Công cụ quản lý mặt tiền và không gian tiếp cận</h1><p class="sub">Nhà phố thương mại The ONE, The TWO, The THREE Central · Gamuda Gardens</p></div>
   </div>
-  <div class="role"><label for="role"><span id="who">Vai trò trải nghiệm</span></label>
+  <button id="menu" aria-expanded="false" aria-controls="account tabs" aria-label="Menu và vai trò"><svg width="25" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button><div id="account" class="role"><label for="role"><span id="who">Vai trò trải nghiệm</span></label>
     <select id="role">
       <option value="tb">Trưởng Ban quản lý</option>
       <option value="nv">Nhân viên kiểm tra</option>
@@ -437,10 +607,10 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
 </div></nav>
 
 <div class="note">
-<span class="tag">Minh họa đồ án · V4</span>
+<span class="tag">Minh họa đồ án</span>
 <details><summary>Nguồn dữ liệu và phân quyền</summary>
 <p>Chương 3 · Mục 3.3.7. Danh mục 114 căn và 120 ảnh thực địa. Đã ghép 96 phiếu khảo sát, còn 18 căn chưa ghép phiếu. Một số ảnh ghi nhận nhiều mặt tiền. Các ô được sắp theo mã căn.</p>
-<p>Nhóm rủi ro và vụ việc khởi tạo là dữ liệu minh họa. Vai trò dùng để trải nghiệm quy trình. Dữ liệu nhập thử chỉ lưu trên trình duyệt này, tách riêng với V3. Vui lòng không nhập thông tin cá nhân.</p>
+<p>Nhóm rủi ro và vụ việc khởi tạo là dữ liệu minh họa. Vai trò dùng để trải nghiệm quy trình. Dữ liệu nhập thử chỉ lưu trên trình duyệt này, tách riêng với bản trước. Vui lòng không nhập thông tin cá nhân.</p>
 <div id="scope"></div><button id="reset">Khôi phục dữ liệu mẫu</button></details>
 <div id="actions"><button id="refresh">Đồng bộ</button><button id="print">In / PDF</button><button id="logout">Đăng xuất</button></div></div>
 <dialog id="login"><form id="auth"><h2>GG Shophouse</h2><p>Gamuda Gardens · Phiên bản minh họa</p><label>Tài khoản<input id="name" required autocomplete="username"></label><label>Mật khẩu<input id="pw" type="password" required autocomplete="current-password"></label><p id="error" role="alert"></p><button class="pri">Đăng nhập</button></form></dialog>
@@ -586,34 +756,29 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
   </div>
 </section>
 <section class="view" id="v-gioi-thieu" aria-labelledby="aboutTitle">
-  <div class="aboutHero">
-    <div class="aboutCopy">
-      <p class="aboutLabel">Sản phẩm đồ án tốt nghiệp &nbsp; · &nbsp; PropTech</p>
-      <h2 id="aboutTitle">Quản lý nhà phố thương mại<br>tại Gamuda Gardens</h2>
-      <p class="aboutPlace">Phường Hoàng Mai, thành phố Hà Nội</p>
-      <p>Biển hiệu của cửa hàng đã thay đổi từ khi nào? Lối đi trước cửa có còn thông thoáng sau khi khắc phục?</p>
-      <p>Đồ án đề xuất dùng <strong>mã căn</strong> để liên kết ảnh mặt tiền, phiếu kiểm tra và lịch sử xử lý. Ban quản lý có thể đối chiếu hiện trạng trước và sau mỗi lần kiểm tra, xem người phụ trách và theo dõi thời hạn xử lý.</p>
-      <a id="startDemo" class="pri" href="#tong-quan">Xem tổng quan ba dãy →</a>
-    </div>
-    <figure class="aboutExample">
-      <div class="aboutSwitch" role="group" aria-label="Chọn dãy xem ảnh khảo sát">
-        <button data-example="CH03.01">The ONE</button>
-        <button data-example="CH02.55" aria-pressed="true">The TWO</button>
-        <button data-example="CH01.15">The THREE</button>
-      </div>
-      <img id="aboutPhoto" alt="">
-      <figcaption aria-live="polite"><div><strong id="aboutUnit"></strong><small id="aboutCaption"></small></div>
-        <button id="aboutOpen">Mở hồ sơ →</button>
-      </figcaption>
-    </figure>
-  </div>
+<div class="school"><strong>Trường Đại học Kiến trúc Hà Nội</strong><span>Khoa Quản lý đô thị</span><small>Minh họa đồ án</small></div>
+<div class="front">
+ <div class="copy">
+  <div class="eyebrow"><b>Đồ án tốt nghiệp</b><span>Quản lý bất động sản</span></div>
+  <h2 id="aboutTitle"><span>Đề xuất mô hình quản lý sử dụng</span> <span>mặt tiền và không gian tiếp cận</span> <span>nhà phố thương mại tại Khu đô thị</span> <span>Gamuda Gardens, phường Hoàng Mai,</span> <span>thành phố Hà Nội trên cơ sở ứng dụng</span> <span>công nghệ số PropTech</span></h2>
+  <div class="credits"><div>Sinh viên thực hiện<strong>Nguyễn Thảo Vân</strong></div><div>Lớp<strong>22RM</strong></div><div>Giảng viên hướng dẫn<strong>ThS. Bùi Quốc Thắng</strong></div></div>
+  <div class="cta"><a id="startDemo" class="pri" href="#tong-quan">Xem tổng quan ba dãy</a><button id="learn">Tìm hiểu quy trình ↓</button></div>
+ </div>
+ <figure id="showcase" aria-label="Ảnh khảo sát ba dãy">
+  <div id="slides"></div>
+  <span class="photoLabel">Ảnh khảo sát thực địa</span>
+  <figcaption><div id="caption"><strong id="aboutUnit"></strong><small id="aboutCaption"></small></div><button id="aboutOpen">Mở hồ sơ →</button></figcaption>
+  <div class="arrows"><button id="slideBack" aria-label="Ảnh dãy trước">←</button><button id="slideNext" aria-label="Ảnh dãy sau">→</button></div>
+  <button id="pauseSlide" aria-label="Tạm dừng chuyển ảnh">Ⅱ</button>
+ </figure>
+</div>
   <div class="kpis aboutNumbers" aria-label="Phạm vi dữ liệu">
     <div class="kpi"><b>3</b><span>dãy nhà phố</span></div>
     <div class="kpi"><b>114</b><span>mã căn</span></div>
     <div class="kpi"><b>96</b><span>phiếu khảo sát</span></div>
     <div class="kpi"><b>120</b><span>ảnh thực địa</span></div>
   </div>
-  <div class="aboutSteps">
+  <div class="aboutSteps" id="process" tabindex="-1">
     <div><h3><span>01</span> Tra cứu từng căn</h3><p>Chọn dãy nhà, tìm mã căn hoặc tên cơ sở. Chuyển giữa ô mã căn, thư viện ảnh và bảng quản lý để xem cùng một hồ sơ.</p></div>
     <div><h3><span>02</span> Ghi nhận hiện trạng</h3><p>Nhân viên kiểm tra ghi kết quả theo từng chỉ báo. Mục không đạt cần ảnh minh chứng và sẽ tạo vụ việc khi lưu phiếu.</p></div>
     <div><h3><span>03</span> Theo dõi khắc phục</h3><p>Bộ phận tiếp nhận đặt thời hạn xử lý. Người xác nhận đối chiếu ảnh trước và sau, ghi kết quả kiểm tra lại rồi đóng vụ việc.</p></div>
@@ -638,7 +803,7 @@ body.expanded{overflow:visible}.expanded #workspace,#pick{position:static;overfl
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button id="d-no">Hủy</button><button class="pri" id="d-ok">Xác nhận và đóng vụ việc</button></div>
 </div></div>
 
-<footer><div>Đồ án tốt nghiệp ngành Quản lý bất động sản, Khoa Quản lý đô thị, Trường Đại học Kiến trúc Hà Nội, năm 2026. V4 · Minh họa mục 3.3.7 Chương 3. Dữ liệu vận hành giả định, album từ khảo sát thực địa.</div></footer>
+<footer><div>Đồ án tốt nghiệp ngành Quản lý bất động sản, Khoa Quản lý đô thị, Trường Đại học Kiến trúc Hà Nội, năm 2026. Minh họa mục 3.3.7 Chương 3. Dữ liệu vận hành giả định, album từ khảo sát thực địa.</div></footer>
 
 <script>
 {
@@ -798,32 +963,60 @@ const drawStats=()=>{const cs=S.cases,open=cs.filter(c=>c.col<4),late=open.filte
 
 // ---------- CHUNG
 const drawAll=()=>{drawOv();drawProf();drawK();drawLog();drawR();drawBoard();drawStats()};
-let exampleKey='CH02.55'
-function renderAbout(){
- const tabs=ROLES[val('role')].tabs
- const target=tabs[0]
- const start=$('startDemo')
- start.href='#'+target
- start.textContent=({'tong-quan':'Xem tổng quan ba dãy','ho-so':'Mở hồ sơ theo căn','phan-anh':'Gửi phản ánh'})[target]+' →'
- const allowed=k=>!online||canSee(k)
- const buttons=[...document.querySelectorAll('[data-example]')]
- for(const b of buttons)b.hidden=!allowed(b.dataset.example)
- const available=buttons.filter(b=>!b.hidden)
- document.querySelector('.aboutExample').hidden=!available.length
- if(!available.length)return
- if(!allowed(exampleKey))exampleKey=available[0].dataset.example
- for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.example===exampleKey))
- const [,name,form,ids]=info(exampleKey),id=ids[0]
- $('aboutUnit').textContent=exampleKey+' · '+name
- $('aboutCaption').textContent='Ảnh '+id+' · Phiếu '+form
- $('aboutPhoto').alt='Ảnh khảo sát '+id+' · '+name+' · '+U[exampleKey].block
- $('aboutPhoto').src=pic(id)
- $('aboutOpen').hidden=!tabs.includes('ho-so')||!canSee(exampleKey)
+const compact=new URLSearchParams(location.search).get('view')==='mobile'
+if(compact){
+ document.documentElement.classList.add('hand')
+ for(const rule of document.styleSheets[0].cssRules){
+  if(rule instanceof CSSMediaRule && /max-width/.test(rule.conditionText)&&parseInt(rule.conditionText.match(/\d+/)[0])>=600)rule.media.mediaText='screen'
+ }
 }
-document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{exampleKey=b.dataset.example;renderAbout()})
-$('aboutOpen').onclick=()=>{if(ROLES[val('role')].tabs.includes('ho-so'))openUnit(exampleKey)}
+function toggleMenu(open){
+ document.body.classList.toggle('menuOpen',open)
+ $('menu').setAttribute('aria-expanded',String(open))
+}
+$('menu').onclick=()=>toggleMenu(!document.body.classList.contains('menuOpen'))
+$('tabs').addEventListener('click',()=>toggleMenu(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)})
+const frames=[['CH02.55','TTC073'],['CH01.15','THC001'],['CH03.16','TOC015']]
+let frame=0,carousel,hold=matchMedia('(prefers-reduced-motion: reduce)').matches
+const available=()=>frames.filter(([k])=>canSee(k))
+function changeFrame(by){
+ const list=available()
+ if(!list.length)return
+ frame=(frame+by+list.length)%list.length
+ const [key,id]=list[frame]
+ Array.from($('slides').children).forEach((img,i)=>{
+  img.classList.toggle('show',i===frame);img.setAttribute('aria-hidden',String(i!==frame))
+ })
+ $('aboutUnit').textContent=U[key].block
+ $('aboutCaption').textContent=[key,id,info(key)[2]].join('  ·  ')
+ $('aboutOpen').hidden=!ROLES[val('role')].tabs.includes('ho-so')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('caption').animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],420)
+}
+function autoSlide(){
+ clearInterval(carousel)
+ $('pauseSlide').textContent=hold?'▶':'Ⅱ'
+ $('pauseSlide').setAttribute('aria-label',hold?'Tiếp tục chuyển ảnh':'Tạm dừng chuyển ảnh')
+ if(!hold&&available().length>1)carousel=setInterval(()=>{
+ if(!document.hidden&&!$('aboutOpen').matches(':hover')&&!$('aboutOpen').matches(':focus'))changeFrame(1)
+ },4150)
+}
+function renderAbout(){
+ const target=ROLES[val('role')].tabs[0]
+ $('startDemo').href='#'+target
+ $('startDemo').textContent=({'tong-quan':'Xem tổng quan ba dãy','ho-so':'Mở hồ sơ theo căn','phan-anh':'Gửi phản ánh'})[target]
+ const list=available()
+ $('showcase').hidden=!list.length
+ $('slides').innerHTML=list.map(([key,id])=>'<img alt="'+id+' · '+U[key].block+'" src="'+pic(id)+'">').join('')
+ changeFrame(0);autoSlide()
+}
+$('slideBack').onclick=()=>{changeFrame(-1);autoSlide()}
+$('slideNext').onclick=()=>{changeFrame(1);autoSlide()}
+$('pauseSlide').onclick=()=>{hold=!hold;autoSlide()}
+$('aboutOpen').onclick=()=>{if(ROLES[val('role')].tabs.includes('ho-so'))openUnit(available()[frame][0])}
+$('learn').onclick=()=>{$('process').focus({preventScroll:true});$('process').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 const views=['gioi-thieu','tong-quan','ho-so','kiem-tra','phan-anh','theo-doi','thong-ke'];
-const route=()=>{const r=ROLES[$('role').value];let h=location.hash.slice(1);if(h!=='gioi-thieu'&&!r.tabs.includes(h))h=r.tabs[0];
+const route=()=>{const r=ROLES[$('role').value];let h=location.hash.slice(1)||'gioi-thieu';if(h!=='gioi-thieu'&&!r.tabs.includes(h))h=r.tabs[0];
  document.querySelectorAll('.tabs a').forEach(a=>{a.classList.toggle('off',a.dataset.v!=='gioi-thieu'&&!r.tabs.includes(a.dataset.v));a.toggleAttribute('aria-current',a.dataset.v===h);if(a.dataset.v===h)a.setAttribute('aria-current','page')});
  if(h!=='tong-quan')expandDirectory(false);
  const active=$('tabs').querySelector('[aria-current=page]')
@@ -834,7 +1027,13 @@ const route=()=>{const r=ROLES[$('role').value];let h=location.hash.slice(1);if(
  }
  views.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
  $('scope').innerHTML='<span class="tag g">Phạm vi quyền: '+esc(r.s)+'</span>';
- if(h==='gioi-thieu'){renderAbout();return}
+ clearInterval(carousel)
+ const home=h==='gioi-thieu'
+ document.body.classList.toggle('home',home)
+ const note=document.querySelector('.note')
+ if(home)$('v-gioi-thieu').append(note)
+ else document.querySelector('nav').after(note)
+ if(home){renderAbout();return}
  if(h==='ho-so'){drawProf();showAlbum()};if(h==='kiem-tra')drawK();if(h==='theo-doi')drawBoard();if(h==='thong-ke')drawStats();if(h==='tong-quan')drawOv();decorate()};
 addEventListener('hashchange',()=>{if(!online||user){route();window.scrollTo(0,0)}});
 const steps=['','Tiếp nhận đăng ký','Kiểm tra tính đầy đủ','Đối chiếu căn cứ','Phân loại thẩm quyền','Thông báo kết quả','Theo dõi thực hiện','Kiểm tra sau thực hiện','Cập nhật hồ sơ','Đã cập nhật hồ sơ','Không chấp thuận','Đã hướng dẫn chuyển','Chờ chủ sở hữu bổ sung']
@@ -978,8 +1177,8 @@ function decorate(){showAlbum();document.body.classList.toggle('admin',!online||
 function preview(src){$('big').src=src;$('light').showModal()}
 document.addEventListener('click',e=>{if(e.target.matches('.proof'))preview(e.target.src)})
 $('fig').onclick=()=>preview($('ref').src)
-$('reset').onclick=()=>{if(!online&&confirm('Xóa bản ghi V4 trên máy này và khôi phục dữ liệu mẫu?')){localStorage.removeItem('gg-v4');location.reload()}}
-$('role').onchange=()=>{route();decorate()}
+$('reset').onclick=()=>{if(!online&&confirm('Xóa bản ghi thử trên máy này và khôi phục dữ liệu mẫu?')){localStorage.removeItem('gg-v4');location.reload()}}
+$('role').onchange=()=>{route();decorate();toggleMenu(false)}
 $('logout').onclick=run(async()=>{await api('logout');location.reload()})
 $('refresh').onclick=run(async()=>{S=(await api('state')).S;render();toast('Đã cập nhật')})
 $('print').onclick=()=>window.print()
@@ -1097,7 +1296,7 @@ $('ov-blocks').onclick=e=>{
  const b=e.target.closest('[data-u]')||e.target.closest('tbody tr')?.querySelector('[data-u]')
  if(!b)return
  choose(b.dataset.u)
- if(matchMedia('(max-width: 900px)').matches){
+ if(compact||matchMedia('(max-width: 900px)').matches){
   $('pick').scrollIntoView({block:'nearest'})
   $('goUnit').focus({preventScroll:true})
  }
