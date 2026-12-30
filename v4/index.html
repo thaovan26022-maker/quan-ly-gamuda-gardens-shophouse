@@ -116,7 +116,7 @@ dt{color:var(--mute)}dd{margin:0}
 .form{display:grid;gap:12px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
-.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(190px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col{background:var(--soft);border-radius:10px;padding:10px;border-top:4px solid var(--g)}
 .col:last-child{border-top-color:light-dark(#8a9cc8,#3a4f86)}
 .col h3{font-size:15px;display:flex;justify-content:space-between;margin-bottom:8px}
@@ -577,6 +577,33 @@ main,.home main{width:91%}
  .eyebrow{letter-spacing:0}
 }
 @media print{.hand body{max-width:none;box-shadow:none}.home main{width:100%}#account,#menu{display:none!important}}
+#directory .cell.s1,.status1,.legend .leg1{background:#dfedff;border-color:#3976bc;color:#123e78}
+#directory .cell.s2,.status2,.legend .leg2{background:#ffe3ad;border-color:#c98208;color:#613b00}
+#directory .cell.s3,.status3,.legend .leg3{background:#fff9e9;border:2px dashed #ab6b08;color:#684302}
+#directory .cell.s5,.status5,.legend .leg5{background:#bc2536;border-color:#bc2536;color:white}
+#directory .cell.s6,.status6,.legend .leg6{background:repeating-linear-gradient(135deg,#fafafa,#fafafa 5px,#d8dfe8 5px,#d8dfe8 7px);color:#27364b;border-color:#7c8ba5}
+#directory .cell:not(.s0) small{color:inherit}
+#directory .cell[aria-pressed=true]:not(.s6){background:#14295c;color:white;border-color:#14295c}
+#directory .cell.s6[aria-pressed=true]{box-shadow:inset 0 0 0 3px #14295c}
+.status5,.status6{border-radius:5px;padding:3px 7px;font-size:13px;font-weight:600}
+#directory .range{margin:-6px 0 14px}
+.range summary{font-size:14px;cursor:pointer;color:var(--g);padding-block:6px;width:fit-content}
+#directory .range .filters{margin:8px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.range .filters>*{min-width:0}
+.range label{display:block}
+#board .col{min-width:0}
+#board .case{overflow-wrap:anywhere}
+#board .acts>*{max-width:100%}
+#board .acts select{font-size:14px;width:100%}
+#board .case.moved{border:2px dashed var(--mute)}
+#board .case.wait{border:2px solid #b97b12}
+#board .late [data-clock]{color:var(--r);font-weight:700}
+.range input{width:100%;min-width:0}
+@media(max-width:720px){
+ #directory .range .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .range .filters>div:first-child{grid-column:1/-1}
+ #directory .range input{padding-inline:4px;font-size:14px}
+}
 </style>
 <style id="garden-design">
 @font-face{font-family:GardenSans;src:url(garden/Inter_400Regular.woff) format("woff");font-display:swap}
@@ -840,7 +867,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <div class="note">
 <span class="tag">Minh họa đồ án</span>
 <details><summary>Nguồn dữ liệu và phân quyền</summary>
-<p>Chương 3 · Mục 3.3.7. Danh mục 114 căn và 120 ảnh thực địa. Đã ghép 96 phiếu khảo sát, còn 18 căn chưa ghép phiếu. Một số ảnh ghi nhận nhiều mặt tiền. Các ô được sắp theo mã căn.</p>
+<p>Chương 3 · Mục 3.3.7. 114 lô, 113 căn hiện hữu và 120 ảnh thực địa. Đã khảo sát 96/113 căn (84,96%). 17 căn chưa xác minh. Lô CH03.33 chưa xây dựng. Một số ảnh ghi nhận nhiều mặt tiền. Các ô được sắp theo mã căn.</p>
 <p>Nhóm rủi ro và vụ việc khởi tạo là dữ liệu minh họa. Vai trò dùng để trải nghiệm quy trình. Dữ liệu nhập thử chỉ lưu trên trình duyệt này, tách riêng với bản trước. Vui lòng không nhập thông tin cá nhân.</p>
 <div id="scope"></div><button id="reset">Khôi phục dữ liệu mẫu</button></details>
 <div id="actions"><button id="refresh">Đồng bộ</button><button id="print">In / PDF</button><button id="logout">Đăng xuất</button></div></div>
@@ -851,7 +878,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <section class="view" id="v-tong-quan">
 
 <h2>Tổng quan ba dãy nhà phố</h2>
-<p id="ov-title"></p>
+<p id="ov-title"></p><p class="muted">113 căn hiện hữu · Đã khảo sát 96 căn (84,96%) · 17 căn chưa xác minh · Lô CH03.33 chưa xây dựng</p>
 <div class="kpis" id="ov-kpi"></div>
 <div id="workspace">
 <div id="directory">
@@ -860,23 +887,28 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
  <button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg><span>Toàn màn hình</span></button></div>
 <div class="filters">
 <div><label for="f-row">Dãy nhà</label><select id="f-row"><option value="">Cả ba dãy</option><option value="CH03">The ONE Central</option><option value="CH02" selected>The TWO Central</option><option value="CH01">The THREE Central</option></select></div>
-<div><label for="f-risk">Nhóm rủi ro</label><select id="f-risk"><option value="">Tất cả</option><option value="A">Nhóm A (kiểm tra dày)</option><option value="B">Nhóm B</option><option value="C">Nhóm C (kiểm tra thưa)</option></select></div>
-        <div><label for="f-st">Tình trạng</label><select id="f-st"><option value="">Tất cả</option><option value="0">Không có vụ việc mở</option><option value="1">Đang xử lý</option><option value="2">Quá hạn</option><option value="3">Chờ xác minh trách nhiệm</option><option value="4">Vừa hoàn thành</option></select></div>
+<div><label for="f-risk">Nhóm rủi ro</label><select id="f-risk"><option value="">Tất cả</option><option value="A">A · 1 lần/tuần</option><option value="B">B · 2 lần/tháng</option><option value="C">C · 1 lần/tháng</option></select></div>
+        <div><label for="f-st">Tình trạng</label><select id="f-st"><option value="">Tất cả</option><option value="0">Không có vụ việc mở</option><option value="1">Đang xử lý trong hạn</option><option value="2">Quá hạn</option><option value="3">Chờ xác minh trách nhiệm</option><option value="4">Vừa hoàn thành</option><option value="5">Tái diễn đang mở</option><option value="6">Chưa xây dựng</option></select></div>
         <div><label for="f-q">Tìm kiếm</label><input id="f-q" type="search" placeholder="Mã căn, tên cơ sở" autocomplete="off"></div>
       </div>
 
+<details class="range" id="range"><summary id="rangeHead">Loại vấn đề và thời gian</summary><div class="filters">
+<div><label for="f-type">Loại vấn đề</label><select id="f-type"><option value="">Tất cả</option></select></div>
+<div><label for="f-from">Từ ngày</label><input type="date" id="f-from"></div>
+<div><label for="f-to">Đến ngày</label><input type="date" id="f-to"></div></div>
+<p class="muted">Lọc theo ngày tiếp nhận hoặc tái diễn, tính cả hai ngày đã chọn.</p></details>
 <div class="bhead"><h3 id="blockName"></h3><div><span id="match" aria-live="polite"></span><button id="clearAll">Bỏ lọc</button></div></div>
 <div id="ov-blocks"></div>
 <div id="pages" hidden><button id="earlier" aria-label="Trang trước">←</button><span id="pageNum"></span><button id="later" aria-label="Trang sau">→</button></div>
       <div id="listLegend" class="legend">
         <span><i style="background:var(--soft)"></i>Không có vụ việc mở</span>
-        <span><i style="background:var(--al);border-color:var(--a)"></i>Đang xử lý</span>
-        <span><i style="background:var(--r);border-color:var(--r)"></i>Quá hạn</span>
-        <span><i style="border:2px dashed var(--r)"></i>Chờ xác minh trách nhiệm</span>
+        <span><i class="leg1"></i>Đang xử lý trong hạn</span>
+        <span><i class="leg2"></i>Quá hạn</span><span><i class="leg5"></i>Tái diễn đang mở</span><span><i class="leg6"></i>Chưa xây dựng</span>
+        <span><i class="leg3"></i>Chờ xác minh trách nhiệm</span>
         <span><i style="background:#e6f6f0;border-color:#158460"></i>Vừa hoàn thành</span>
 
 <span><i style="background:var(--nb)"></i>Đang chọn</span>
-</div><p id="ordered">Các ô xếp theo mã căn. Chữ A, B, C thể hiện nhóm rủi ro.</p>
+</div><p id="ordered">Các ô xếp theo mã căn. Các vụ chờ xác minh hoặc tái diễn vẫn có thể quá hạn. Tần suất kiểm tra đề xuất theo nhóm A, B, C lần lượt là 1 lần/tuần, 2 lần/tháng và 1 lần/tháng.</p>
 </div>
 <aside id="pick" aria-label="Căn đang chọn"></aside>
 </div>
@@ -893,7 +925,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
     <div><h2 id="p-code">CH02.55</h2><p id="p-sub"></p></div>
     <div><label for="p-pick" style="color:#fff">Mở hồ sơ căn</label><select id="p-pick"></select></div>
   </div>
-  <p class="lead" id="p-src"></p><button id="fig" style="margin-bottom:14px">Xem Hình 3.19 · Hồ sơ khảo sát</button><img hidden id="ref" alt="" src="../v3/img851824.png">
+  <p class="lead" id="p-src"></p><button id="fig" style="margin-bottom:14px">Xem Hình 3.1 · Hồ sơ khảo sát</button><img hidden id="ref" alt="" src="../v3/img851824.png">
   <div class="albumRow"><div class="panel" id="album"></div>
     <div class="panel"><h3>Thông tin nhận diện</h3><dl id="p-id"></dl></div>
     </div><div class="prof"><div class="panel"><h3>Hiện trạng mặt tiền và không gian tiếp cận</h3><dl id="p-now"></dl></div>
@@ -905,7 +937,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <!-- KIỂM TRA -->
 <section class="view" id="v-kiem-tra">
   <h2>Phiếu kiểm tra điện tử</h2>
-  <p class="lead">Ghi theo chỉ báo, không ghi chú tự do. Chọn “không đạt” thì phải có ảnh; chọn “chưa đủ căn cứ” khi chưa có hồ sơ để đối chiếu. Mục không đạt tự tạo vụ việc, không qua bước chép lại (Hình 3.20).</p>
+  <p class="lead">Ghi theo chỉ báo, không ghi chú tự do. Chọn “không đạt” thì phải có ảnh; chọn “chưa đủ căn cứ” khi chưa có hồ sơ để đối chiếu. Mục không đạt tự tạo vụ việc, không qua bước chép lại (Hình PL7.3).</p>
   <div class="grid2">
     <div class="phone">
       <div class="bar"><b id="k-head">Lượt kiểm tra</b><span id="k-meta" style="font-size:14px;opacity:.9"></span></div>
@@ -932,11 +964,11 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <!-- PHẢN ÁNH -->
 <section class="view" id="v-phan-anh">
   <h2>Tiếp nhận phản ánh</h2>
-  <p class="lead">Phản ánh đến từ kênh nào cũng nhập vào một sổ chung. Thiếu vị trí hoặc nội dung thì chưa tạo mã vụ việc. Đầu mối được gợi ý theo Bảng 3.9; người tiếp nhận vẫn là người quyết định giao việc.</p>
+  <p class="lead">Phản ánh đến từ kênh nào cũng nhập vào một sổ chung. Thiếu vị trí hoặc nội dung thì chưa tạo mã vụ việc. Đầu mối được gợi ý theo Bảng 3.3; người tiếp nhận kiểm tra trước khi giao việc.</p>
   <div class="grid2">
     <form class="panel form" id="r-form" novalidate>
       <div class="row2">
-        <div><label for="r-ch">Kênh nhận</label><select id="r-ch"><option>Zalo</option><option>Hotline</option><option>Trực tiếp</option><option>Ứng dụng cư dân</option><option>Kết quả kiểm tra</option><option>Cơ quan, đơn vị liên quan</option></select></div>
+        <div><label for="r-ch">Kênh nhận</label><select id="r-ch"><option>Zalo</option><option>Hotline</option><option>Trực tiếp</option><option>Kết quả kiểm tra</option><option>Cơ quan, đơn vị liên quan</option></select></div>
         <div><label for="r-from">Người gửi</label><select id="r-from"><option>Cư dân</option><option>Chủ sở hữu</option><option>Người thuê, hộ kinh doanh</option><option>Người sử dụng khác</option></select></div>
       </div>
       <div class="row2">
@@ -962,7 +994,9 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <!-- THEO DÕI -->
 <section class="view" id="v-theo-doi">
   <h2>Mỗi vụ việc: ở đâu, ai giữ, còn bao lâu</h2>
-  <p class="lead">Vụ việc chỉ đóng khi có ảnh sau khắc phục và người xác nhận khác người ghi nhận (nguyên tắc bốn mắt). Viền đỏ: quá hạn; viền vàng nét đứt: chờ xác minh trách nhiệm; viền xanh chấm: đã chuyển thẩm quyền (Hình 3.23).</p>
+  <p class="lead">Sáu trạng thái theo Sơ đồ 3.8. Viền đỏ báo quá hạn, vàng báo chờ xác minh, nét đứt báo đã chuyển thẩm quyền.</p>
+<details class="range"><summary>Thời hạn đề xuất và điều kiện đóng vụ việc</summary><p>An toàn 4 giờ. Lưu thông, tiếp cận 8 giờ. Hình thức mặt tiền 30 ngày. Xác minh hoặc chuyển thẩm quyền 8 giờ. Tính từ lúc tiếp nhận theo giờ làm việc minh họa tại Việt Nam, thứ Hai đến thứ Sáu, 08–12 giờ và 13–17 giờ, chưa trừ ngày lễ. Hạn cũ của dữ liệu mẫu và bản ghi đã lưu được giữ riêng.</p><p>Đối chiếu ảnh trước và sau tại cùng vị trí. Người xác nhận phải khác người ghi nhận và phải ghi nội dung phản hồi.</p></details>
+
   <div class="filters">
     <div><label for="t-block">Dãy</label><select id="t-block"><option value="">Cả ba dãy</option><option>The ONE Central</option><option>The TWO Central</option><option>The THREE Central</option></select></div>
     <div><label for="t-q">Tìm mã vụ việc, mã căn</label><input id="t-q" autocomplete="off"></div>
@@ -978,11 +1012,11 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
   <div class="grid3">
     <div class="panel"><h3>Vụ việc theo dãy</h3><div class="bars" id="s-block"></div></div>
     <div class="panel"><h3>Vụ việc theo loại vấn đề</h3><div class="bars" id="s-type"></div></div>
-    <div class="panel"><h3>Vị trí tái diễn, đề xuất chuyển nhóm A</h3><ul class="list" id="s-rep"></ul></div>
+    <div class="panel"><h3>Vị trí tái diễn và nhóm kiểm tra</h3><ul class="list" id="s-rep"></ul></div>
   </div>
   <div class="panel" style="margin-top:16px">
     <h3>Nội dung ưu tiên số hóa và chức năng đáp ứng</h3>
-    <p style="font-size:14px;color:var(--mute)">Số liệu thật: số người lựa chọn trên 80 phiếu phỏng vấn, mục 2.5.4 Chương 2 (Hình 3.17).</p>
+    <p style="font-size:14px;color:var(--mute)">Số liệu thật: số người lựa chọn trên 80 phiếu phỏng vấn, mục 3.3.1 Chương 3.</p>
     <div class="bars" id="s-real"></div>
   </div>
 </section>
@@ -1014,7 +1048,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 </div>
 <div class="gg-facts" aria-label="Phạm vi dữ liệu">
  <div><svg viewBox="0 0 58 58"><path d="M2 50h54M7 50V23h12m20 0h12v27M17 11h24M19 11v39m20-39v39m-14 0V38h8v12M26 16v5m6-5v5m-6 5v5m6-5v5M11 29h4m-4 6h4m-4 6h4m28-12h4m-4 6h4m-4 6h4"/></svg><div><b>3</b>Dãy nhà phố</div></div>
- <div><svg viewBox="0 0 58 58"><path d="M4 25L29 6l25 19M9 22v27h40V22M5 49h48M9 29h40M18 49V34h22v15m-11 0V34M18 20h5v5h-5zm9-4h5v5h-5zm9 4h5v5h-5z"/></svg><div><b>114</b>Mã căn</div></div>
+ <div><svg viewBox="0 0 58 58"><path d="M4 25L29 6l25 19M9 22v27h40V22M5 49h48M9 29h40M18 49V34h22v15m-11 0V34M18 20h5v5h-5zm9-4h5v5h-5zm9 4h5v5h-5z"/></svg><div><b>114</b>Lô đất</div></div>
  <div><svg viewBox="0 0 58 58"><path d="M20 9h5a4 4 0 0 1 8 0h5v8H20zM19 12h-7v39h34V12h-7M17 25l2 2 4-5m5 3h12m-23 9 2 2 4-5m5 3h12m-23 9 2 2 4-5m5 3h12"/></svg><div><b>96</b>Phiếu khảo sát</div></div>
  <div><svg viewBox="0 0 58 58"><path d="M7 11h44v38H7zM13 17h32v26H13zM13 38l11-12 16 17m-8-9 6-6 7 8"/><circle cx="34" cy="23" r="3"/></svg><div><b>120</b>Ảnh thực địa</div></div>
 </div>
@@ -1035,11 +1069,11 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <div class="aboutSteps" id="process" tabindex="-1">
     <div><h3><span>01</span> Tra cứu từng căn</h3><p>Chọn dãy nhà, tìm mã căn hoặc tên cơ sở. Chuyển giữa ô mã căn, thư viện ảnh và bảng quản lý để xem cùng một hồ sơ.</p></div>
     <div><h3><span>02</span> Ghi nhận hiện trạng</h3><p>Nhân viên kiểm tra ghi kết quả theo từng chỉ báo. Mục không đạt cần ảnh minh chứng và sẽ tạo vụ việc khi lưu phiếu.</p></div>
-    <div><h3><span>03</span> Theo dõi khắc phục</h3><p>Bộ phận tiếp nhận đặt thời hạn xử lý. Người xác nhận đối chiếu ảnh trước và sau, ghi kết quả kiểm tra lại rồi đóng vụ việc.</p></div>
+    <div><h3><span>03</span> Theo dõi khắc phục</h3><p>Công cụ tính hạn theo loại vấn đề. Người xác nhận đối chiếu ảnh trước và sau, ghi kết quả kiểm tra lại rồi đóng vụ việc.</p></div>
   </div>
   <div class="aboutSource">
     <h3>Dữ liệu và phạm vi thử nghiệm</h3>
-    <p>Ảnh và phiếu khảo sát được thu thập từ ngày 01 đến 08/12/2026. Có 18 căn chưa ghép phiếu. Một số ảnh ghi nhận mặt tiền của nhiều căn.</p>
+    <p>Ảnh và phiếu khảo sát được thu thập từ ngày 01 đến 08/12/2026. Trong 114 lô có 113 căn hiện hữu. Đã khảo sát 96 căn, còn 17 căn chưa xác minh. Lô CH03.33 chưa xây dựng. Một số ảnh ghi nhận mặt tiền của nhiều căn.</p>
     <p>Nhóm rủi ro và các vụ việc ban đầu là tình huống minh họa. Chọn <strong>Vai trò trải nghiệm</strong> ở đầu trang để thử từng công việc. Bản web này lưu thao tác trên trình duyệt bạn đang dùng. Vui lòng chỉ nhập dữ liệu thử.</p>
     <details><summary>Nguồn ảnh giới thiệu Gamuda Gardens</summary><p>Ảnh minh họa không gian khu đô thị, theo thứ tự từ <a target="_blank" rel="noopener noreferrer" href="https://thanhnien.vn/dau-an-ruc-ro-cua-gamuda-land-voi-khu-can-ho-dang-song-tai-thu-do-185833200.htm">Thanh Niên</a>, <a target="_blank" rel="noopener noreferrer" href="https://dantri.com.vn/kinh-doanh/biet-thu-song-lap-noi-thanh-hut-khach-tai-sao-20170907164629241.htm">Dân trí</a> và <a target="_blank" rel="noopener noreferrer" href="https://gamudacityhanoi.com/gamuda-gardens">Gamuda City Hà Nội</a>. Ảnh khảo sát từng căn nằm trong mục Ảnh thực địa ba dãy nhà phố.</p></details>
     <details><summary>Tên đầy đủ của đề tài</summary><p>Đề xuất mô hình quản lý sử dụng mặt tiền và không gian tiếp cận nhà phố thương mại tại Khu đô thị Gamuda Gardens, phường Hoàng Mai, thành phố Hà Nội trên cơ sở ứng dụng công nghệ số PropTech.</p></details>
@@ -1071,12 +1105,58 @@ const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.getTime
 
 const BLOCKS=[{n:'The ONE Central',p:'CH03',c:44},{n:'The TWO Central',p:'CH02',c:55},{n:'The THREE Central',p:'CH01',c:15}];
 const TYPES=[
- {k:'An toàn',lv:'Cao nhất',who:'Ban quản lý, phối hợp chủ sở hữu',req:'Xử lý ngay, không chờ kế hoạch; tái kiểm tra bắt buộc'},
- {k:'Lưu thông, tiếp cận',lv:'Cao',who:'Người thuê hoặc hộ kinh doanh',req:'Khắc phục trong thời hạn Ban quản lý quy định; tái diễn thì chuyển vị trí lên nhóm A'},
- {k:'Hình thức mặt tiền',lv:'Trung bình',who:'Chủ sở hữu',req:'Đăng ký bổ sung theo mục 3.2.2 hoặc khôi phục hiện trạng'},
- {k:'Vượt thẩm quyền',lv:'Tùy vụ việc',who:'UBND phường Hoàng Mai',req:'Ban quản lý chuyển thông tin và tiếp tục theo dõi đến khi có phản hồi'},
- {k:'Chưa rõ trách nhiệm',lv:'Tùy vụ việc',who:'Ban quản lý xác minh',req:'Xác minh theo mục 3.2.5 trước khi giao'}];
-const COLS=['Tiếp nhận','Phân loại, giao việc','Đang khắc phục','Chờ kiểm tra lại','Hoàn thành'];
+ {k:'An toàn',lv:'Cao nhất',who:'Ban quản lý, phối hợp chủ sở hữu',req:'Xử lý ngay, chậm nhất trong 4 giờ làm việc; tái kiểm tra bắt buộc'},
+ {k:'Lưu thông, tiếp cận',lv:'Cao',who:'Người thuê hoặc hộ kinh doanh',req:'Khắc phục trong 8 giờ làm việc; tái diễn thì chuyển vị trí lên nhóm A'},
+ {k:'Hình thức mặt tiền',lv:'Trung bình',who:'Chủ sở hữu',req:'Đăng ký bổ sung theo mục 3.2.2 hoặc khôi phục hiện trạng trong 30 ngày làm việc'},
+ {k:'Vượt thẩm quyền',lv:'Tùy vụ việc',who:'UBND phường Hoàng Mai',req:'Ban quản lý chuyển trong 8 giờ làm việc và tiếp tục theo dõi đến khi có phản hồi'},
+ {k:'Chưa rõ trách nhiệm',lv:'Tùy vụ việc',who:'Ban quản lý xác minh',req:'Xác minh trong 8 giờ làm việc theo mục 3.2.5 trước khi giao'}];
+const COLS=['Mới tiếp nhận','Đã xác minh','Đã phân công','Đang khắc phục','Chờ kiểm tra lại','Hoàn thành'];
+const vacant='CH03.33',limits=[4,8,240,8,8],limitName=['4 giờ','8 giờ','30 ngày','8 giờ','8 giờ']
+const hour=3600000,day=24*hour,tz=7*hour
+function deadline(at,type){
+ let cursor=at+tz,remaining=limits[type]*hour
+ if(!Number.isFinite(cursor)||!remaining)throw Error('Thiếu thời điểm hoặc loại vấn đề')
+ for(let n=0;n<65;n++){
+  const start=Math.floor(cursor/day)*day
+  if(![0,6].includes(new Date(start).getUTCDay()))for(const [a,b] of [[8,12],[13,17]]){
+   cursor=Math.max(cursor,start+a*hour)
+   const available=Math.max(0,start+b*hour-cursor)
+   if(available>=remaining)return cursor+remaining-tz
+   remaining-=available
+  }
+  cursor=start+day
+ }
+ throw Error('Không tính được hạn')
+}
+const stamp=at=>new Date(at).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})
+const localDate=at=>new Date(at+tz).toISOString().slice(0,10)
+const elapsed=ms=>{let m=Math.max(1,Math.ceil(ms/60000));return m>=1440?Math.floor(m/1440)+' ngày '+Math.floor((m%1440)/60)+' giờ':m>=60?Math.floor(m/60)+' giờ '+m%60+' phút':m+' phút'}
+const timeText=c=>c.flag==='moved'?'Đang chờ phản hồi':c.due==null?'Chưa có hạn':(isLate(c)?'Quá hạn ':'Còn ')+elapsed(Math.abs(c.due-Date.now()))
+function setDeadline(c,now){
+ c.due=deadline(now,c.t);c.legacyDeadline=false;c.started=now
+}
+function upgrade(state){
+ if(state.schema===55)return state
+ if(state.schema!=null||!Array.isArray(state.cases))throw Error('Dữ liệu khác phiên bản')
+ for(const c of state.cases){
+  if(![0,1,2,3,4].includes(c.col))throw Error('Trạng thái chưa xác định')
+  c.previous={col:c.col,due:c.due,flag:c.flag}
+  c.col=[0,c.flag==='wait'?0:2,3,4,5][c.col]
+  if(c.due!=null){
+   c.legacyDeadline=true
+   // Original day-only deadlines expire at the end of that date.
+   const oldDate=new Date(c.due)
+   c.due=Date.UTC(oldDate.getFullYear(),oldDate.getMonth(),oldDate.getDate()+1)-tz-1
+  }else if(c.col<5&&c.flag!=='moved')setDeadline(c,c.open)
+  if(c.flag==='moved'&&c.col<3)c.col=2
+  if(c.ch==='Ứng dụng cư dân'){c.originalChannel=c.ch;c.ch='Kênh minh họa cũ'}
+ }
+ state.schema=55
+ return state
+}
+const isRepeat=c=>!!c.rep||/\(tái diễn\)/i.test(c.text)
+
+
 const STAFF=['NV Kiểm tra A','NV Kiểm tra B','Tiếp nhận C','Phụ trách khu vực D','Trưởng BQL'];
 const ITEMS=[
  {q:'Biển hiệu, biển quảng cáo',k:'quan sát',t:2},
@@ -1109,7 +1189,7 @@ const sample=[
  ['CH03.15',2,2,-12,-3,'Thay biển hiệu chưa qua đăng ký','Kiểm tra'],
  ['VT-CH03.20/21 (giữa hai căn)',4,1,-6,null,'Vật dụng tại vị trí giữa hai căn','Hotline'],
  ['CH03.30',1,3,-3,2,'Xe đẩy hàng để trên lối đi','Trực tiếp'],
- ['CH03.44',0,0,-1,0,'Biển hiệu treo lệch, có nguy cơ rơi','Ứng dụng cư dân'],
+ ['CH03.44',0,0,-1,0,'Biển hiệu treo lệch, có nguy cơ rơi','Kênh minh họa cũ'],
  ['CH02.03',1,2,-8,-1,'Ô dù, bàn ghế bày ra vỉa hè buổi tối','Kiểm tra'],
  ['VT-CH02.10/11 (ki-ốt chung)',4,1,-5,null,'Ki-ốt chung chiếm lối đi giữa hai căn','Kiểm tra'],
  ['CH02.17',2,3,-10,4,'Mái bạt mới lắp chưa đăng ký','Zalo'],
@@ -1127,32 +1207,49 @@ const sample=[
  ['CH02.07',1,4,-18,-9,'Hàng hóa chiếm lối đi','Zalo'],
  ['CH02.07',1,2,-4,1,'Hàng hóa chiếm lối đi (tái diễn)','Kiểm tra']];
 const blockOf=loc=>{const m=loc.match(/CH0[123]/);return m?BLOCKS.find(b=>b.p===m[0]).n:''};
-const holder=(t,col)=>col===0?'Tiếp nhận C':col===1?'Tiếp nhận C':col===2?TYPES[t].who:col===3?'Phụ trách khu vực D':'Trưởng BQL';
+const holder=(t,col)=>['Tiếp nhận C','NV Kiểm tra A','Tiếp nhận C',TYPES[t].who,'Phụ trách khu vực D','Trưởng BQL'][col];
+
 let S={n:0,cases:[],checks:[],reports:[]};
 const newCase=(loc,t,col,open,due,text,ch,flag)=>{S.n++;return{id:'VV-2026-'+String(S.n).padStart(3,'0'),loc,t,col,open:addD(open),due:due==null?null:addD(due),text,ch,flag:flag||(t===4?'wait':''),rec:ch==='Kiểm tra'?'NV Kiểm tra A':'Tiếp nhận C',img:ch==='Kiểm tra'}};
 const init=()=>{S={n:0,cases:[],checks:[],reports:[]};sample.forEach(a=>S.cases.push(newCase(...a)))};
 
-const isLate=c=>c.col<4&&c.due!=null&&c.due<today.getTime()&&c.flag!=='moved';
-const unitOf=loc=>{const m=loc.match(/CH0\d\.\d\d/g);return m||[]};
-const unitStatus=code=>{const cs=S.cases.filter(c=>unitOf(c.loc).includes(code));
- if(cs.some(c=>c.col<4&&isLate(c)))return 2;if(cs.some(c=>c.col<4&&c.flag==='wait'))return 3;if(cs.some(c=>c.col<4))return 1;if(cs.some(c=>c.col===4&&c.done&&c.done>addD(-7)))return 4;return 0};
+const isLate=c=>c.col<5&&!c.followed&&c.due!=null&&c.due<Date.now()&&c.flag!=='moved'
+const unitOf=loc=>[...new Set([...loc.matchAll(/(CH0\d\.)\d\d(?:\/(\d\d))?/g)].flatMap(m=>m[2]?[m[0].split('/')[0],m[1]+m[2]]:[m[0]]))]
+function related(code){return S.cases.filter(c=>unitOf(c.loc).includes(code))}
+function unitStatus(code,cases=related(code)){
+ if(code===vacant)return 6
+ if(cases.some(c=>c.col<5&&isRepeat(c)))return 5
+ if(cases.some(c=>c.col<5&&c.flag==='wait'))return 3
+ if(cases.some(isLate))return 2
+ if(cases.some(c=>c.col<5))return 1
+ if(cases.some(c=>c.col===5&&c.done&&c.done>addD(-7)))return 4
+ return 0
+}
+function statusMatches(c,s){
+ if(s==='1')return c.col<5&&!c.flag&&!isLate(c)&&!isRepeat(c)
+ if(s==='2')return isLate(c)
+ if(s==='3')return c.flag==='wait'&&c.col<5
+ if(s==='5')return c.col<5&&isRepeat(c)
+ return String(unitStatus('',[c]))===s
+}
 
 let cur='CH02.55';
 const imgs={};
 
 // ---------- TỔNG QUAN
 const drawOv=()=>{
- const open=S.cases.filter(c=>c.col<4),late=open.filter(isLate),wait=open.filter(c=>c.flag==='wait');
+ const open=S.cases.filter(c=>c.col<5),late=open.filter(isLate),wait=open.filter(c=>c.flag==='wait');
  const hot={};open.forEach(c=>{const b=blockOf(c.loc);hot[b]=(hot[b]||0)+1});
  const top=Object.entries(hot).sort((a,b)=>b[1]-a[1])[0];
  $('ov-title').textContent=top?top[0]+' có nhiều vụ việc mở nhất ('+top[1]+'/'+open.length+')':'Không có vụ việc đang mở';
  $('chart').innerHTML=BLOCKS.map(b=>'<div><span>'+b.n+'</span><i><em style="width:'+100*(hot[b.n]||0)/Math.max(1,...Object.values(hot))+'%"></em></i><b>'+(hot[b.n]||0)+'</b></div>').join('');
- $('ov-kpi').innerHTML=[[UNITS.length,'căn theo hồ sơ chủ đầu tư'],[open.length,'vụ việc đang mở'],[late.length,'quá hạn','red'],[wait.length,'chờ xác minh trách nhiệm'],[UNITS.filter(u=>u.risk==='A').length,'vị trí nhóm A']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
- const al=[...late.map(c=>[c,'Quá hạn '+Math.round((today-c.due)/864e5)+' ngày']),...wait.map(c=>[c,'Chờ xác minh trách nhiệm']),...open.filter(c=>c.flag==='moved').map(c=>[c,'Đã chuyển UBND phường, chờ phản hồi'])];
+ $('ov-kpi').innerHTML=[[UNITS.length,'lô đất'],[open.length,'vụ việc đang mở'],[late.length,'quá hạn','red'],[wait.length,'chờ xác minh trách nhiệm'],[UNITS.filter(u=>u.risk==='A').length,'vị trí nhóm A']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const al=[...late.map(c=>[c,timeText(c)+(c.flag==='wait'?' · Chờ xác minh trách nhiệm':'')]),...wait.filter(c=>!isLate(c)).map(c=>[c,'Chờ xác minh trách nhiệm']),...open.filter(c=>c.flag==='moved').map(c=>[c,'Đã chuyển UBND phường, chờ phản hồi'])];
  $('ov-alert').innerHTML=al.length?al.map(([c,w])=>`<li><button class="jump">${esc(c.id)}</button> · ${esc(c.loc)}<br><span class="tag ${w.startsWith('Quá')?'':'a'}">${esc(w)}</span> ${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">Phụ trách: ${esc(holder(c.t,c.col))}</span></li>`).join(''):'<li>Không có vụ việc cần chú ý.</li>';drawDirectory()};
 // ---------- HỒ SƠ
 $('p-pick').innerHTML=BLOCKS.map(b=>`<optgroup label="${b.n}">${UNITS.filter(u=>u.block===b.n).map(u=>`<option>${u.code}</option>`).join('')}</optgroup>`).join('');
-const RISKTXT={A:'A, kiểm tra dày',B:'B',C:'C, kiểm tra thưa'};
+const RISKTXT={A:'A · 1 lần/tuần',B:'B · 2 lần/tháng',C:'C · 1 lần/tháng','—':'Chưa xây dựng'};
+
 const drawProf=()=>{const u=U[cur];$('p-pick').value=cur;$('p-code').textContent=u.code;
  $('p-sub').textContent=u.block+(u.corner?' · căn góc':'')+' · nhóm rủi ro '+RISKTXT[u.risk];
  const uv='<span class="unv">Chưa xác minh</span>',nd='<span class="na">Chưa có dữ liệu</span>';
@@ -1163,12 +1260,12 @@ const drawProf=()=>{const u=U[cur];$('p-pick').value=cur;$('p-code').textContent
   $('p-now').innerHTML=`<dt>Biển hiệu</dt><dd>Biển chữ nổi “Gina – Kid's Playground” kèm logo hình gấu trên mái đua tầng 1; biển tròn logo trên trụ</dd><dt>Chiếu sáng, trang trí</dt><dd>Dây đèn LED viền mặt tiền tầng 1; dây cờ đuôi nheo đỏ dọc mái đua</dd><dt>Tầng 1</dt><dd>Vách kính, dán giấy thông báo</dd><dt>Không gian tiếp cận</dt><dd>Ba ô dù lớn màu tím (đang gấp) dựng trên vỉa hè; ô tô con và xe máy đỗ sát vỉa hè</dd><dt>Vấn đề ghi nhận</dt><dd><span class="tag">Chiếm dụng, bố trí vật dụng</span></dd><dt>Cần lưu ý</dt><dd>Căn góc; dây đèn LED viền mặt tiền; ba ô dù lớn trên vỉa hè</dd><dt>Ảnh</dt><dd>TTC073</dd>`;
   $('p-doc').innerHTML=`<dt>Bản vẽ thiết kế</dt><dd>${nd}</dd><dt>Quy chế áp dụng</dt><dd>${uv}</dd><dt>Ranh giới mặt bên</dt><dd>${uv}</dd><dt>Mã vị trí</dt><dd>VT-CH02.55-MT (mặt tiền chính), VT-CH02.55-MB (mặt bên)</dd>`;
  }else{
-  $('p-src').innerHTML='<span class="tag">Dữ liệu giả định</span> Hồ sơ mẫu để minh họa cấu trúc bốn phần (Hình 3.19).';
+  $('p-src').innerHTML='<span class="tag">Dữ liệu giả định</span> Hồ sơ mẫu để minh họa cấu trúc bốn phần (Hình 3.1).';
   $('p-id').innerHTML=`<dt>Mã căn</dt><dd>${u.code}</dd><dt>Dãy</dt><dd>${u.block}</dd><dt>Vị trí</dt><dd>${u.corner?'Căn góc':'Căn giữa dãy'}</dd><dt>Đơn vị sử dụng</dt><dd>${u.use}</dd><dt>Chủ sở hữu</dt><dd>${uv}</dd><dt>Người thuê</dt><dd>${u.use==='Chưa khai thác'?'Không áp dụng':uv}</dd>`;
-  $('p-now').innerHTML=`<dt>Lần kiểm tra gần nhất</dt><dd>${ks.length?dstr(new Date(ks[0].at)):'Chưa có bản ghi trên công cụ'}</dd><dt>Vụ việc đang mở</dt><dd>${cs.filter(c=>c.col<4).length}</dd><dt>Tổng vụ việc</dt><dd>${cs.length}</dd>`;
+  $('p-now').innerHTML=`<dt>Lần kiểm tra gần nhất</dt><dd>${ks.length?dstr(new Date(ks[0].at)):'Chưa có bản ghi trên công cụ'}</dd><dt>Vụ việc đang mở</dt><dd>${cs.filter(c=>c.col<5).length}</dd><dt>Tổng vụ việc</dt><dd>${cs.length}</dd>`;
   $('p-doc').innerHTML=`<dt>Bản vẽ thiết kế</dt><dd>${nd}</dd><dt>Quy chế áp dụng</dt><dd>${uv}</dd><dt>Mã vị trí</dt><dd>VT-${u.code}-MT${u.corner?', VT-'+u.code+'-MB':''}</dd>`;
  }
- const ev=[...cs.map(c=>({at:c.open,t:`${c.id}: ${c.text}`,s:COLS[c.col]+(isLate(c)?', quá hạn':''),bad:c.col<4})),...ks.map(k=>({at:k.at,t:`Kiểm tra ${k.type.toLowerCase()}: ${k.fail} mục không đạt, ${k.nk} chưa đủ căn cứ`,s:k.by,bad:k.fail>0}))].sort((a,b)=>b.at-a.at);
+ const ev=[...cs.map(c=>({at:c.open,t:`${c.id}: ${c.text}`,s:COLS[c.col]+(isLate(c)?', quá hạn':''),bad:c.col<5})),...ks.map(k=>({at:k.at,t:`Kiểm tra ${k.type.toLowerCase()}: ${k.fail} mục không đạt, ${k.nk} chưa đủ căn cứ`,s:k.by,bad:k.fail>0}))].sort((a,b)=>b.at-a.at);
  $('p-hist').innerHTML=ev.length?ev.map(e=>`<li class="${e.bad?'bad':''}"><time>${dstr(new Date(e.at))}</time>${esc(e.t)}<br><span style="font-size:13px;color:var(--mute)">${esc(e.s)}</span></li>`).join(''):'<li><span class="na">Chưa có lượt kiểm tra, đăng ký hay vụ việc nào được ghi trên công cụ.</span></li>'};
 $('p-pick').addEventListener('change',e=>{cur=selected=e.target.value;syncFilters();drawProf();decorate()});
 $('p-check').addEventListener('click',()=>{if(val('k-unit')!==cur){$('k-unit').value=cur;$('k-unit').onchange()}location.hash='kiem-tra'});
@@ -1176,9 +1273,9 @@ $('p-report').addEventListener('click',()=>{$('r-loc').value=cur;location.hash='
 
 // ---------- KIỂM TRA
 const unitOpts=UNITS.map(u=>`<option>${u.code}</option>`).join('');
-$('k-unit').innerHTML=unitOpts;
+$('k-unit').innerHTML=unitOpts;$('k-unit').querySelectorAll('option').forEach(o=>o.disabled=o.value===vacant);
 let K={};
-const drawK=()=>{const u=$('k-unit').value;$('k-head').textContent='Kiểm tra '+u;$('k-meta').textContent=dstr(today)+' · '+U[u].block+' · nhóm '+U[u].risk;
+const drawK=()=>{const u=$('k-unit').value;$('k-head').textContent='Kiểm tra '+u;$('k-meta').textContent=dstr(today)+' · '+U[u].block+' · nhóm '+RISKTXT[U[u].risk];
  const last=S.cases.filter(c=>unitOf(c.loc).includes(u)).sort((a,b)=>b.open-a.open)[0];
  $('k-last').innerHTML=last?`Lần trước: <b>${esc(last.text)}</b> (${esc(COLS[last.col])}). Cần xem lại khi kiểm tra.`:'Lịch sử căn: chưa có vụ việc nào được ghi nhận.';
  $('k-items').innerHTML=ITEMS.map((it,i)=>{const v=K[i]||{};return `<div class="ck"><div class="q">${it.q}<span class="k">${it.k}</span></div><div class="seg" role="group" aria-label="${it.q}">${[['ok','Đạt'],['no','Không đạt'],['nk','Chưa đủ căn cứ']].map(([k,l])=>`<button type="button" class="${k}" data-i="${i}" data-k="${k}" aria-pressed="${v.s===k}">${l}</button>`).join('')}</div>${v.s==='no'?`<div class="photo"><label for="k-img${i}">Ảnh bắt buộc · lưu theo phiếu và mã căn</label><input type="file" accept="image/*" id="k-img${i}" data-i="${i}">${imgs['k'+i]?`<img alt="Ảnh hiện trạng" src="${imgs['k'+i]}">`:''}${v.img?'':'<div class="need">Chưa có ảnh: không lưu được phiếu.</div>'}</div>`:''}</div>`}).join('')};
@@ -1195,11 +1292,29 @@ $('r-loc').addEventListener('change',()=>{if($('r-loc').value.startsWith('VT-')&
 const drawR=()=>{const cs=S.reports.map(id=>S.cases.find(c=>c.id===id)).filter(Boolean);$('r-log').innerHTML=cs.length?cs.map(c=>`<li><b>${esc(c.id)}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">${esc(c.ch)} · ${esc(TYPES[c.t].k)} · ${esc(COLS[c.col])}</span></li>`).join(''):'<li><span class="na">Chưa có phản ánh mới trong phiên này.</span></li>'};
 
 // ---------- THEO DÕI
-const drawBoard=()=>{const fb=$('t-block').value,q=$('t-q').value.trim().toUpperCase();
- const cs=S.cases.filter(c=>(!fb||blockOf(c.loc)===fb)&&(!q||c.id.includes(q)||c.loc.toUpperCase().includes(q)));
- $('board').innerHTML=COLS.map((n,ci)=>{const list=cs.filter(c=>c.col===ci).sort((a,b)=>(isLate(b)-isLate(a))||a.open-b.open);
-  return `<div class="col"><h3><span>${n}</span><span>${list.length}</span></h3>${list.map(c=>{const late=isLate(c);const left=c.due==null?'Chưa đặt hạn':late?'Quá hạn '+Math.round((today-c.due)/864e5)+' ngày':'Còn '+Math.round((c.due-today)/864e5)+' ngày';
-   return `<div class="case ${late?'late':c.flag==='wait'&&c.col<4?'wait':c.flag==='moved'?'moved':''}"><b>${esc(c.id)}</b> · ${esc(TYPES[c.t].k)}<div class="m">${esc(c.loc)} · ${esc(c.ch)}</div>${esc(c.text)}<div class="m" style="margin-top:6px">Phụ trách: <b>${esc(holder(c.t,c.col))}</b><br>${ci<4?esc(left):'Đóng '+dstr(new Date(c.done||c.open))+' · xác nhận: '+esc(c.conf||'Phụ trách khu vực D')}${c.flag==='moved'?'<br>Đã chuyển UBND phường Hoàng Mai, tiếp tục theo dõi':''}${c.flag==='wait'&&ci<4?'<br>Chờ xác minh ranh giới với chủ đầu tư':''}</div>${detail(c)}<div class="acts">${ci===1?`<select data-due="${c.id}" aria-label="Đặt thời hạn"><option value="">Đặt hạn</option><option value="1">1 ngày</option><option value="3">3 ngày</option><option value="7">7 ngày</option></select>`:''}${c.flag&&ci<4?`<button data-ver="${c.id}">${c.flag==='wait'?'Đã xác minh':'Ghi phản hồi'}</button>`:''}${ci<3&&!(c.flag&&ci>=1)?`<button class="pri" data-next="${c.id}">Chuyển bước</button>`:''}${ci===3&&!c.flag?`<button class="pri" data-done="${c.id}">Xác nhận</button><button data-reopen="${c.id}">Chưa đạt, mở lại</button>`:''}${ci===4?`<button data-reopen="${c.id}">Tái diễn</button>`:''}</div></div>`}).join('')||'<p class="na" style="font-size:14px">Trống</p>'}</div>`}).join('')};
+function actionsFor(c){
+ const id=c.id
+ if(c.col===5)return `<button data-reopen="${id}">Tái diễn</button>`
+ if(c.flag==='wait')return `<label>Loại sau xác minh<select data-kind="${id}">${TYPES.slice(0,4).map((t,i)=>'<option value="'+i+'" '+(i===1?'selected':'')+'>'+t.k+'</option>').join('')}</select></label><button data-ver="${id}">Đã xác minh</button>`
+ if(c.flag==='moved')return `<button data-ver="${id}">Ghi phản hồi</button>`
+ if(c.col===4)return `<button ${$('role').value==='tb'?'':'hidden'} class="pri" data-done="${id}">Xác nhận</button><button data-reopen="${id}">Chưa đạt, mở lại</button>`
+ const text=['Xác minh hiện trường','Phân công',c.t===3?'Ghi nhận đã chuyển':'Bắt đầu khắc phục','Chờ kiểm tra lại'][c.col]
+ return `<button class="pri" data-next="${id}">${text}</button>`
+}
+function clockLabel(c){
+ if(c.col===5)return 'Đã đóng'+(c.done?' · '+dstr(new Date(c.done)):' · dữ liệu mẫu')+(c.conf?' · '+esc(c.conf):'')
+ if(c.followed)return 'Đã nhận phản hồi · chờ kiểm tra lại'
+ if(c.flag==='moved')return 'Đã chuyển UBND phường Hoàng Mai'+(c.transferred?' · '+stamp(c.transferred):'')+' · theo dõi đến khi có phản hồi'
+ return (c.flag==='wait'?'Chờ xác minh trách nhiệm<br>':'')+(c.legacyDeadline?'Hạn cũ':c.t===3?'Hạn chuyển':c.t===4?'Hạn xác minh':'Hạn xử lý')+' · '+stamp(c.due)+'<br>'+timeText(c)+(isLate(c)?' · Cảnh báo Trưởng Ban quản lý':'')
+}
+const drawBoard=()=>{const fb=$('t-block').value,q=$('t-q').value.trim().toUpperCase()
+ const cs=S.cases.filter(c=>(!fb||blockOf(c.loc)===fb)&&(!q||c.id.includes(q)||c.loc.toUpperCase().includes(q)))
+ $('board').innerHTML=COLS.map((n,ci)=>{
+  const list=cs.filter(c=>c.col===ci).sort((a,b)=>(isLate(b)-isLate(a))||a.open-b.open)
+  return `<div class="col"><h3><span>${n}</span><span>${list.length}</span></h3>${list.map(c=>`<div class="case ${isLate(c)?'late':c.flag==='wait'?'wait':c.flag==='moved'?'moved':''}"><b>${esc(c.id)}</b> · ${esc(TYPES[c.t].k)}<div class="m">${esc(c.loc)} · ${esc(c.ch)}</div>${esc(c.text)}<div class="m" style="margin-top:6px">Phụ trách: <b>${esc(holder(c.t,c.col))}</b><br><span data-clock="${c.id}">${clockLabel(c)}</span></div>${detail(c)}<div class="acts">${actionsFor(c)}</div></div>`).join('')||'<p class="na">Trống</p>'}</div>`
+ }).join('')
+}
+
 ['t-block','t-q'].forEach(i=>$(i).addEventListener('input',drawBoard));
 let dc=null;
 const openDlg=c=>{dc=c;$('d-p').innerHTML=`<b>${esc(c.id)}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br>Người ghi nhận: <b>${esc(c.rec)}</b>`;$('d-who').innerHTML=STAFF.map(s=>`<option>${s}</option>`).join('');$('d-who').value=c.rec;$('d-img').value='';$('d-msg').innerHTML='';$('dlg').classList.add('on');$('d-who').focus()};
@@ -1207,13 +1322,14 @@ const closeDlg=()=>{$('dlg').classList.remove('on');dc=null};
 $('d-no').addEventListener('click',closeDlg);
 $('dlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
 const bars=(rows,red)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="br"><span>${esc(r[0])}</span><div class="tr"><div class="fl ${red&&red(r)?'r':''}" style="width:${r[1]/mx*100}%"></div></div><span class="n">${r[1]}</span></div>`).join('')};
-const drawStats=()=>{const cs=S.cases,open=cs.filter(c=>c.col<4),late=open.filter(isLate),done=cs.filter(c=>c.col===4);
- const per={};cs.forEach(c=>unitOf(c.loc).forEach(u=>per[u]=(per[u]||0)+1));const rep=Object.entries(per).filter(([,n])=>n>1).concat(cs.filter(c=>c.rep).map(c=>[unitOf(c.loc)[0]||c.loc,0])).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
+const drawStats=()=>{const cs=S.cases,open=cs.filter(c=>c.col<5),late=open.filter(isLate),done=cs.filter(c=>c.col===5);
+ const per={};cs.filter(isRepeat).forEach(c=>unitOf(c.loc).forEach(u=>per[u]=(per[u]||0)+(c.rep||1)));const rep=Object.entries(per);
+
  $('s-title').textContent=late.length?late.length+' trong '+open.length+' vụ việc đang mở đã quá hạn':'Không có vụ việc quá hạn';
  $('s-kpi').innerHTML=[[cs.length,'vụ việc phát sinh'],[open.length,'đang xử lý'],[done.length,'hoàn thành'],[late.length,'quá hạn','red'],[rep.length,'vị trí tái diễn']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  $('s-block').innerHTML=bars(BLOCKS.map(b=>[b.n.replace(' Central',''),cs.filter(c=>blockOf(c.loc)===b.n).length]));
  $('s-type').innerHTML=bars(TYPES.map((t,i)=>[t.k,cs.filter(c=>c.t===i).length]),r=>r[0]==='An toàn');
- $('s-rep').innerHTML=rep.length?rep.map(([u])=>`<li><b>${esc(u)}</b> · ${per[u]||1} vụ việc${U[u]?' · đang ở nhóm '+U[u].risk:''}</li>`).join(''):'<li class="na">Chưa có vị trí tái diễn.</li>';
+ $('s-rep').innerHTML=rep.length?rep.map(([u])=>`<li><b>${esc(u)}</b> · ${per[u]||1} lần tái diễn${U[u]?' · đang ở nhóm '+U[u].risk:''}</li>`).join(''):'<li class="na">Chưa có vị trí tái diễn.</li>';
  $('s-real').innerHTML=REAL.map(r=>`<div class="br" style="grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.5em"><span>${r.k}<br><span style="font-size:13px;color:var(--mute)">→ ${r.f}</span></span><div class="tr"><div class="fl" style="width:${r.n/80*100}%"></div></div><span class="n">${r.n}/80</span></div>`).join('')};
 
 // ---------- CHUNG
@@ -1411,13 +1527,14 @@ function apply(state,a,user){
  const str=(v,max=2000)=>{need(typeof v==='string'&&v.length<=max,'Kiểm tra độ dài dữ liệu');return v.trim()}
  const photo=v=>{need(typeof v==='string'&&v.length<900000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v),'Cần ảnh minh chứng hợp lệ');return v}
  const now=Date.now(),loc=a.loc,inScope=demo||units.includes(loc),at=new Date();at.setHours(0,0,0,0)
- const days=n=>+at+n*86400000
+ 
  let result=[],c=state.cases.find(x=>x.id===a.id)
  const log=(x,n)=>{(x.history??=[]).push({at:now,by:name,n})}
  function make(t,text,ch,img){
-  const x={id:'VV-2026-'+String(++state.n).padStart(3,'0'),loc,t,col:0,open:now,due:null,text,ch,flag:t===4?'wait':t===3?'moved':'',rec:name,img:!!img,before:img,owner:name}
-  log(x,'Tiếp nhận');state.cases.push(x);result.push(x.id);return x
+  const x={id:'VV-2026-'+String(++state.n).padStart(3,'0'),loc,t,col:0,open:now,due:null,text,ch,flag:t===4?'wait':'',rec:name,img:!!img,before:img,owner:name}
+  setDeadline(x,now);log(x,'Tiếp nhận · hạn '+stamp(x.due));state.cases.push(x);result.push(x.id);return x
  }
+ if(['register','check'].includes(a.op))need(loc!==vacant,'Lô chưa xây dựng')
  if(a.op==='register'){
   need(allow(['cs'])&&inScope&&Object.hasOwn(U,loc)&&str(a.text),'Cần mã căn và nội dung đăng ký')
   state.reg??=[]
@@ -1448,21 +1565,51 @@ function apply(state,a,user){
  }else{
   need(c&&a.version===(c.history?.length||0),'Dữ liệu đã đổi. Hãy tải lại trang.')
   if(a.op==='done'){
-   need(allow(['tb'])&&c.col===3&&!c.flag)
+   need(allow(['tb'])&&c.col===4&&!c.flag)
    const w=demo?str(a.w,100):name;need(w!==c.rec,'Người xác nhận phải khác người ghi nhận.')
    need(c.before&&str(a.response),'Cần ảnh trước và ghi nhận phản hồi.')
-   c.after=photo(a.img);c.conf=w;c.done=now;c.response=str(a.response);c.col=4;log(c,'Hoàn thành · '+w+' · '+c.response)
+   c.after=photo(a.img);c.conf=w;c.done=now;c.response=str(a.response);c.col=5;log(c,'Hoàn thành · '+w+' · '+c.response)
   }else if(a.op==='fix'){
-   need(allow(['nt','cs'])&&units.includes(c.loc)&&c.col===2&&!c.flag);c.fix=photo(a.img);c.col=3;log(c,'Báo đã khắc phục')
+   need(allow(['nt','cs'])&&units.includes(c.loc)&&c.col===3&&!c.flag);c.fix=photo(a.img);c.col=4;log(c,'Báo đã khắc phục')
   }else{
    need(allow(['tn','tb']))
-   if(a.op==='before'){need(c.col<4);c.before=photo(a.img);log(c,'Bổ sung ảnh trước')}
-   else if(a.op==='ver'){need(c.flag&&c.col<4&&str(a.note),'Cần kết luận xác minh hoặc phản hồi');if(c.flag==='wait')c.t=1;c.flag='';log(c,str(a.note))}
-   else if(a.op==='next'){need(c.col<3&&(!c.flag||!c.col));c.col++;if(c.col===1&&!c.due)c.due=days(!c.t?1:5);log(c,COLS[c.col])}
-   else if(a.op==='due'){need(c.col===1&&[1,3,7].includes(a.days));c.due=days(a.days);log(c,'Đặt hạn '+a.days+' ngày')}
-   else if(a.op==='reopen'){need(c.col>=3);c.col=c.col===4?1:2;c.rep=(c.rep||0)+1;c.due=days(3)
-    if(c.col===1){state.risk??={};for(const k of unitOf(c.loc))state.risk[k]='A';(c.archive??=[]).push({before:c.before,after:c.after,done:c.done,conf:c.conf});delete c.before;delete c.after;delete c.fix}
-    log(c,c.col===1?'Tái diễn':'Chưa đạt, mở lại')}
+   if(a.op==='before'){need(c.col<5&&!c.before);c.before=photo(a.img);c.img=true;log(c,'Bổ sung ảnh trước')}
+   else if(a.op==='ver'){
+    need(c.flag&&c.col<5&&str(a.note),'Cần kết luận xác minh hoặc phản hồi')
+    if(c.flag==='wait'){
+     need(c.before,'Hãy thêm ảnh trước trong Nhật ký và ảnh')
+     need([0,1,2,3].includes(a.type),'Chọn loại vấn đề sau xác minh')
+     c.verificationDue=c.due;c.verifiedAt=now;c.t=a.type;c.col=1;setDeadline(c,now)
+     log(c,'Đã xác minh · '+TYPES[c.t].k+' · '+str(a.note))
+    }else{c.col=4;c.followed=true;log(c,'Phản hồi của cơ quan tiếp nhận · '+str(a.note))}
+    c.flag=''
+   }
+   else if(a.op==='next'){
+    need(c.col<4&&!c.flag)
+    need(c.before,'Hãy thêm ảnh trước trong Nhật ký và ảnh')
+    if(c.col===2&&c.t===3){
+     c.flag='moved';c.transferred=now;log(c,'Đã chuyển UBND phường Hoàng Mai · chờ phản hồi')
+    }else{
+     c.col++
+     log(c,COLS[c.col]+' · '+holder(c.t,c.col))
+    }
+   }
+   else if(a.op==='reopen'){
+    need(c.col>=4&&!c.flag)
+    const again=c.col===5
+    if(again){
+     c.rep=(c.rep||0)+1
+     state.risk??={}
+     for(const k of unitOf(c.loc))if(k!==vacant)state.risk[k]='A'
+     ;(c.archive??=[]).push({before:c.before,after:c.after,done:c.done,fix:c.fix,conf:c.conf,response:c.response,due:c.due})
+     delete c.before;delete c.after;delete c.fix;delete c.conf;delete c.done;delete c.response
+     c.img=false;c.reopened=now
+    }
+    c.followed=false;c.col=again||c.t===3?2:3
+    setDeadline(c,now)
+    log(c,(again?'Tái diễn · mở lại':'Chưa đạt, mở lại')+' · '+COLS[c.col]+' · hạn '+stamp(c.due))
+   }
+
    else need(false)
   }
  }
@@ -1480,16 +1627,26 @@ async function api(path,data={}){
  if(r.status===401&&!$('login').open)$('login').showModal()
  const x=await r.json();if(!r.ok)throw Error(x.error||'Không lưu được');return x
 }
+let lastSaved=null,storageBlocked=false;
+setInterval(()=>{
+ if(!document.body.classList.contains('pending')){
+ document.querySelectorAll('[data-clock]').forEach(el=>{const c=S.cases.find(x=>x.id===el.dataset.clock);if(c){el.innerHTML=clockLabel(c);el.closest('.case').classList.toggle('late',isLate(c))}})
+ if($('v-tong-quan').classList.contains('on')&&!document.activeElement.closest('#ov-blocks,#pick,#ov-alert'))drawOv()
+ if($('v-thong-ke').classList.contains('on'))drawStats()
+ }
+},60000)
 const originalRisk=UNITS.map(u=>u.risk)
-function render(){UNITS.forEach((u,i)=>u.risk=S.risk?.[u.code]||originalRisk[i]);drawAll();route()}
+function render(){UNITS.forEach((u,i)=>u.risk=u.code===vacant?'—':S.risk?.[u.code]||originalRisk[i]);drawAll();route()}
 async function commit(a){
  if(busy)throw Error('Đang lưu, vui lòng đợi')
  busy=true
  try{
  let ids
  if(online){const x=await api('action',a);S=x.S;ids=x.ids}
- else{const state=structuredClone(S);ids=apply(state,a,{role:'demo',name:a.op==='review'?(S.reg.find(x=>x.id===a.id)?.step===7?'Kiểm tra lại':val('role')):a.op==='check'?'NV Kiểm tra A':'Tiếp nhận C',units:[cur]})
- localStorage.setItem('gg-v4',JSON.stringify(state));S=state}
+ else{
+ if(storageBlocked||localStorage.getItem('gg-v4')!==lastSaved)throw Error('Dữ liệu đã thay đổi hoặc không đọc được. Tải lại trang trước khi lưu.')
+ const state=structuredClone(S);ids=apply(state,a,{role:'demo',name:a.op==='review'?(S.reg.find(x=>x.id===a.id)?.step===7?'Kiểm tra lại':val('role')):a.op==='check'?'NV Kiểm tra A':'Tiếp nhận C',units:[cur]})
+ const serialized=JSON.stringify(state);localStorage.setItem('gg-v4',serialized);lastSaved=serialized;S=state}
  render();toast('Đã lưu '+ids.join(', '));return ids
  }finally{busy=false}
 }
@@ -1516,28 +1673,28 @@ $('board').onclick=run(async e=>{
  const b=e.target.closest('button');if(!b)return
  for(const op of ['next','reopen','done','ver'])if(b.dataset[op]){
  const c=S.cases.find(x=>x.id===b.dataset[op])
- if(op==='done'){openDlg(c);$('response').value='';if(online){$('d-who').innerHTML='<option>'+esc(user.name)+'</option>';$('d-who').disabled=true}return}
+ if(op==='done'){if(val('role')!=='tb')throw Error('Cần Trưởng Ban quản lý xác nhận');openDlg(c);$('response').value='';if(online){$('d-who').innerHTML='<option>'+esc(user.name)+'</option>';$('d-who').disabled=true}return}
  const note=op==='ver'?prompt('Ghi kết luận xác minh hoặc phản hồi của cơ quan tiếp nhận'):null
  if(op==='ver'&&!note)return
- await commit({...cmd(c,op),note});return
+ await commit({...cmd(c,op),note,type:+b.closest('.case').querySelector('select[data-kind]')?.value});return
  }
 })
 document.addEventListener('change',run(async e=>{
- const el=e.target,id=el.dataset.due||el.dataset.before||el.dataset.fix;if(!id||!el.value)return
+ const el=e.target,id=el.dataset.before||el.dataset.fix;if(!id||!el.value)return
  const c=S.cases.find(x=>x.id===id)
- if(el.dataset.due)await commit({...cmd(c,'due'),days:+el.value})
- else await commit({...cmd(c,el.dataset.fix?'fix':'before'),img:await jpeg(el.files[0])})
+ 
+await commit({...cmd(c,el.dataset.fix?'fix':'before'),img:await jpeg(el.files[0])})
 }))
 $('d-ok').onclick=run(async()=>{await commit({...cmd(dc,'done'),img:await jpeg($('d-img').files[0]),w:val('d-who'),response:val('response')});closeDlg()})
 function image(v,label){return v?'<img tabindex="0" class="proof" alt="'+esc(label)+'" title="'+esc(label)+'" src="'+esc(v)+'">':''}
-function detail(c){return '<details><summary>Nhật ký và ảnh</summary>'+[c.before&&'Trước'+image(c.before,'Trước'),c.fix&&'Khắc phục'+image(c.fix,'Khắc phục'),c.after&&'Sau'+image(c.after,'Sau')].filter(Boolean).join('<br>')+(c.contact?'<p>Liên hệ · '+esc(c.contact)+'</p>':'')+(c.history||[]).map(h=>'<p>'+new Date(h.at).toLocaleString('vi-VN')+' · '+esc(h.by)+'<br>'+esc(h.n)+'</p>').join('')+(!c.before&&c.col<4&&(!online||['tb','tn'].includes(user?.role))?'<label>Thêm ảnh trước<input type="file" accept="image/*" data-before="'+c.id+'"></label>':'')+'</details>'}
+function detail(c){return '<details><summary>Nhật ký và ảnh</summary>'+[c.before&&'Trước'+image(c.before,'Trước'),c.fix&&'Khắc phục'+image(c.fix,'Khắc phục'),c.after&&'Sau'+image(c.after,'Sau')].filter(Boolean).join('<br>')+(c.archive||[]).map((v,i)=>'<p>Lần trước '+(i+1)+' · '+esc(v.response||'')+'</p>'+[v.before,v.fix,v.after].filter(Boolean).map(x=>image(x,'Ảnh lưu')).join('')).join('')+(c.contact?'<p>Liên hệ · '+esc(c.contact)+'</p>':'')+(c.history||[]).map(h=>'<p>'+new Date(h.at).toLocaleString('vi-VN')+' · '+esc(h.by)+'<br>'+esc(h.n)+'</p>').join('')+(!c.before&&c.col<5&&(!online||['tb','tn'].includes(user?.role))?'<label>Thêm ảnh trước<input type="file" accept="image/*" data-before="'+c.id+'"></label>':'')+'</details>'}
 function decorate(){showAlbum();document.body.classList.toggle('admin',!online||['tb','tn'].includes(user?.role));registrations();
  const r=val('role'),tabs=ROLES[r].tabs;document.querySelectorAll('[data-u]').forEach(b=>b.disabled=!tabs.includes('ho-so'))
- $('p-check').hidden=!tabs.includes('kiem-tra');$('p-report').hidden=!tabs.includes('phan-anh')
+ $('p-check').hidden=cur===vacant||!tabs.includes('kiem-tra');$('p-report').hidden=!tabs.includes('phan-anh')
  $('fig').hidden=cur!=='CH02.55'
- $('extras').innerHTML=S.cases.filter(c=>c.loc===cur).map(c=>'<div><b>'+c.id+' · '+COLS[c.col]+'</b>'+(['cs','nt'].includes(r)&&c.col===2&&!c.flag?'<label>Báo đã khắc phục · Chọn ảnh để gửi<input type="file" accept="image/*" data-fix="'+c.id+'"></label>':'')+detail(c)+'</div>').join('')+S.checks.filter(k=>k.unit===cur).map(k=>'<p>'+esc(k.type)+' · '+esc(k.note||'')+'</p>'+(k.items||[]).map((v,i)=>ITEMS[i].q+' · '+({ok:'Đạt',no:'Không đạt',nk:'Chưa đủ căn cứ'})[v.s]+image(v.img,ITEMS[i].q)).join('<br>')).join('')
+ $('extras').innerHTML=S.cases.filter(c=>c.loc===cur).map(c=>'<div><b>'+c.id+' · '+COLS[c.col]+'</b>'+(['cs','nt'].includes(r)&&c.col===3&&!c.flag?'<label>Báo đã khắc phục · Chọn ảnh để gửi<input type="file" accept="image/*" data-fix="'+c.id+'"></label>':'')+detail(c)+'</div>').join('')+S.checks.filter(k=>k.unit===cur).map(k=>'<p>'+esc(k.type)+' · '+esc(k.note||'')+'</p>'+(k.items||[]).map((v,i)=>ITEMS[i].q+' · '+({ok:'Đạt',no:'Không đạt',nk:'Chưa đủ căn cứ'})[v.s]+image(v.img,ITEMS[i].q)).join('<br>')).join('')
  $('extras').hidden=!$('extras').innerHTML
- document.querySelectorAll('#board [data-done]').forEach(b=>b.hidden=online&&r!=='tb')
+ document.querySelectorAll('#board [data-done]').forEach(b=>b.hidden=r!=='tb')
  
 }
 function preview(src){$('big').src=src;$('light').showModal()}
@@ -1553,10 +1710,10 @@ $('auth').onsubmit=async e=>{e.preventDefault();try{boot(await api('login',{name
 function registrations(){
  const role=val('role'), list=(S.reg||[]).filter(x=>x.loc===cur)
  $('reg').hidden=role==='nt'
- $('newReg').hidden=role!=='cs'
+ $('newReg').hidden=role!=='cs'||cur===vacant
  $('requests').innerHTML=list.map(x=>{
  const s=x.step
- return '<div class="req"><b>'+x.id+' · '+steps[s]+'</b><p>'+esc(x.text)+'</p>'+detail({...x,col:4})+(rolesFor[s]===role?'<select aria-label="Kết quả">'+choices[s].map(n=>'<option>'+n+'</option>').join('')+'</select><input aria-label="Ý kiến" placeholder="Ý kiến, căn cứ hoặc lý do">'+(s===7?(!x.before?'<label>Ảnh trước<input class="pre" type="file" accept="image/*"></label>':'')+'<label>Ảnh sau<input class="post" type="file" accept="image/*"></label>':'')+'<button data-review="'+x.id+'">Lưu kết quả</button>':'')+'</div>'
+ return '<div class="req"><b>'+x.id+' · '+steps[s]+'</b><p>'+esc(x.text)+'</p>'+detail({...x,col:5})+(rolesFor[s]===role?'<select aria-label="Kết quả">'+choices[s].map(n=>'<option>'+n+'</option>').join('')+'</select><input aria-label="Ý kiến" placeholder="Ý kiến, căn cứ hoặc lý do">'+(s===7?(!x.before?'<label>Ảnh trước<input class="pre" type="file" accept="image/*"></label>':'')+'<label>Ảnh sau<input class="post" type="file" accept="image/*"></label>':'')+'<button data-review="'+x.id+'">Lưu kết quả</button>':'')+'</div>'
  }).join('')||'<p>Chưa có đăng ký cho căn này.</p>'
 }
 $('newReg').onsubmit=run(async()=>{await commit({op:'register',loc:cur,text:val('proposal'),short:val('level')==='1',img:await jpeg($('pre').files[0])});$('newReg').reset()})
@@ -1565,7 +1722,7 @@ $('requests').onclick=run(async e=>{
  const x=S.reg.find(v=>v.id===id),el=e.target.parentElement
  await commit({op:'review',id,version:x.history.length,decision:el.querySelector('select').value,note:el.querySelector('input').value,before:await jpeg(el.querySelector('.pre')?.files[0]),img:await jpeg(el.querySelector('.post')?.files[0])})
 })
-const labels=['Không có vụ việc mở','Đang xử lý','Quá hạn','Chờ xác minh','Vừa hoàn thành']
+const labels=['Không có vụ việc mở','Đang xử lý','Quá hạn','Chờ xác minh','Vừa hoàn thành','Tái diễn đang mở','Chưa xây dựng']
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase()
 let mode='grid',selected=cur,gallery=[],pos=0
 function canSee(k){return !online||!!user&&(['tb','tn'].includes(user.role)||user.role!=='cd'&&user.units.includes(k))}
@@ -1575,17 +1732,27 @@ function info(k){return catalog[k]||['—','Chưa có thông tin','—',[]]}
 let matches=[],pageIndex=0
 const pageSize=()=>6
 const keyText=k=>fold([k,...info(k).slice(1)].join(' ')).replace(/\s+/g,' ')
+$('f-type').insertAdjacentHTML('beforeend',TYPES.map((t,i)=>'<option value="'+i+'">'+t.k+'</option>').join(''))
 function filtered(){
- const q=fold(val('f-q').trim()).replace(/\s+/g,' '),r=val('f-risk'),s=val('f-st')
- return UNITS.filter(u=>canSee(u.code)&&u.code.startsWith(val('f-row'))&&(!r||r===u.risk)&&
-  (!s||s===String(unitStatus(u.code)))&&(!q||keyText(u.code).includes(q)))
+ const q=fold(val('f-q').trim()).replace(/\s+/g,' '),r=val('f-risk'),s=val('f-st'),t=val('f-type'),from=val('f-from'),to=val('f-to')
+ const active=t||from||to
+ $('rangeHead').textContent=from&&to&&from>to?'Ngày bắt đầu phải trước hoặc bằng ngày kết thúc':'Loại vấn đề và thời gian'+(active?' · Đang lọc':'')
+ return UNITS.filter(u=>{
+  if(!canSee(u.code)||!u.code.startsWith(val('f-row'))||r&&r!==u.risk||q&&!keyText(u.code).includes(q))return false
+  const cs=related(u.code).filter(c=>(!t||String(c.t)===t)&&[c.open,c.reopened].some(at=>at&&(!from||localDate(at)>=from)&&(!to||localDate(at)<=to)))
+  if(active&&!cs.length)return false
+  if(!s)return true
+  if(s==='0'||s==='6')return s===String(unitStatus(u.code))
+  return u.code!==vacant&&cs.some(c=>statusMatches(c,s))
+ })
 }
 function syncFilters(){
  if(filtered().some(u=>u.code===cur))return
  $('f-row').value=cur.slice(0,4)
- for(const k of ['f-q','f-risk','f-st'])$(k).value=''
+ for(const k of ['f-q','f-risk','f-st','f-type','f-from','f-to'])$(k).value=''
 }
-const formText=k=>info(k)[2]==='—'?'Chưa ghép phiếu':info(k)[2]
+const formText=k=>k===vacant?'Chưa xây dựng':info(k)[2]==='—'?'Chưa xác minh':info(k)[2]
+
 function choose(k){
  selected=cur=k
  document.querySelectorAll('#ov-blocks [data-u]').forEach(b=>{
@@ -1599,7 +1766,7 @@ function showSelection(){
  const box=$('pick')
  box.hidden=!selected
  if(!selected){box.innerHTML='';return}
- const k=selected,u=U[k],[street,name,form,ids]=info(k),id=ids[0],s=unitStatus(k)
+ const k=selected,u=U[k],[street,name,form,ids]=info(k),id=ids[0],s=val('f-st')?+val('f-st'):unitStatus(k)
  const caption=k==='CH02.55'?'Biển GINA ở bên phải ảnh':extra.includes(id)?'Ảnh đối chiếu bổ sung':links[id].length>1?'Ảnh chung nhiều căn':'Ảnh thực địa'
  box.innerHTML=`<div class="pickHead"><h3>Căn đang chọn</h3><span class="tag g">${k}</span></div>
  <button id="peek" aria-label="Xem ảnh ${id}"><img src="${pic(id)}" alt="${id} · ${esc(name)}"></button>
@@ -1612,7 +1779,7 @@ function showSelection(){
  $('goUnit').onclick=()=>openUnit(k)
 }
 function unitMarkup(u){
- const k=u.code,s=unitStatus(k),[street,name,form,ids]=info(k),id=ids[0]
+ const k=u.code,s=val('f-st')?+val('f-st'):unitStatus(k),[street,name,form,ids]=info(k),id=ids[0]
  const title=esc(k+' · '+name+' · Nhóm '+u.risk+' · '+labels[s])
  const attr=`data-u="${k}" title="${title}" aria-label="${title}" aria-pressed="${k===selected}"`
  if(mode==='grid')return `<button class="cell s${s}" ${attr}>${k.slice(-2)}<small>${u.risk}</small></button>`
@@ -1639,7 +1806,7 @@ function drawDirectory(preservePage=false){
  if(!group.some(u=>u.code===selected))selected=group[0]?.code
  if(selected)cur=selected
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.view)))
- $('match').textContent=grid||n<=size?n+' căn'+(grid?' · Xếp theo mã căn':''):'Căn '+(start+1)+'–'+(start+group.length)+' trong '+n+' căn'
+ $('match').textContent=grid||n<=size?n+' lô'+(grid?' · Xếp theo mã':''):'Lô '+(start+1)+'–'+(start+group.length)+' trong '+n+' lô'
  $('blockName').textContent=row?.n||'Cả ba dãy'
  $('pages').hidden=grid||!last
  $('earlier').disabled=!pageIndex
@@ -1647,10 +1814,10 @@ function drawDirectory(preservePage=false){
  $('pageNum').textContent=(pageIndex+1)+' / '+(last+1)
  $('listLegend').hidden=$('ordered').hidden=!grid||!n
  let html=''
- if(!n)html='<div class="empty">Không có căn phù hợp. <button class="jump" id="tryAll">Xem tất cả 114 căn</button></div>'
+ if(!n)html='<div class="empty">Không có căn phù hợp. <button class="jump" id="tryAll">Xem tất cả 114 lô</button></div>'
  else if(grid)html=BLOCKS.map(b=>{
   const list=matches.filter(u=>u.block===b.n)
-  return !list.length?'':(row?'':'<h4>'+b.n+' · '+list.length+' căn</h4>')+'<div class="cells">'+list.map(unitMarkup).join('')+'</div>'
+  return !list.length?'':(row?'':'<h4>'+b.n+' · '+list.length+' lô</h4>')+'<div class="cells">'+list.map(unitMarkup).join('')+'</div>'
  }).join('')
  else if(mode==='photos')html='<div class="tiles">'+group.map(unitMarkup).join('')+'</div>'
  else html='<div class="scroll"><table class="unitTable stack"><thead><tr><th>Mã căn</th><th>Cơ sở</th><th>Nhóm</th><th>Phiếu khảo sát</th><th>Ảnh</th><th>Vụ việc</th></tr></thead><tbody>'+group.map(unitMarkup).join('')+'</tbody></table></div>'
@@ -1668,14 +1835,14 @@ $('ov-blocks').onclick=e=>{
  }
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{mode=b.dataset.view;drawDirectory()})
-for(const id of ['f-risk','f-st','f-row'])$(id).onchange=()=>drawDirectory()
+for(const id of ['f-risk','f-st','f-row','f-type','f-from','f-to'])$(id).onchange=()=>drawDirectory()
 $('f-q').oninput=()=>{
  const code=val('f-q').trim().toUpperCase().match(/^CH0[123]/)?.[0]
  if(code&&val('f-row')&&val('f-row')!==code)$('f-row').value=code
  drawDirectory()
 }
 $('f-q').onkeydown=e=>{if(e.key==='Enter'&&matches.length===1)openUnit(matches[0].code)}
-$('clearAll').onclick=()=>{for(const k of ['f-q','f-risk','f-st','f-row'])$(k).value='';drawDirectory()}
+$('clearAll').onclick=()=>{for(const k of ['f-q','f-risk','f-st','f-type','f-from','f-to','f-row'])$(k).value='';drawDirectory()}
 function turn(step){
  pageIndex+=step
  selected=null
@@ -1704,10 +1871,10 @@ function showAlbum(){
  const box=$('album');box.hidden=!canSee(cur);if(box.hidden)return
  const [street,name,form,ids]=info(cur)
  $('toOverview').hidden=!ROLES[val('role')].tabs.includes('tong-quan')
- const note=({'CH03.27':'Ảnh TOC043 bổ sung theo biển hiệu, ghi nhận cả căn bên cạnh.', 'CH03.28':'Ảnh TOC043 bổ sung theo biển hiệu, ghi nhận cả căn bên cạnh.', 'CH03.33':'Lô chưa xây dựng tại thời điểm khảo sát. Ba ảnh đối chiếu với Hình 2.2.', 'CH02.17':'Phiếu KS-02.15 ghi văn phòng cho thuê. Cần xác minh trước khi phân nhóm.', 'CH02.55':'TTC073 ghi nhận nhiều mặt tiền. Biển GINA ở phía phải ảnh.', 'CH02.38':'Ảnh chung theo danh mục. Chưa xác nhận riêng biển hiệu An Cafe.'})[cur]||''
- $('p-src').innerHTML='<span class="tag g">Khảo sát 01–08/12/2026</span> '+(form==='—'?'Chưa ghép phiếu':form)+' · Nhóm rủi ro và vụ việc minh họa'
+ const note=({'CH03.27':'Ảnh TOC043 bổ sung theo biển hiệu, ghi nhận cả căn bên cạnh.', 'CH03.28':'Ảnh TOC043 bổ sung theo biển hiệu, ghi nhận cả căn bên cạnh.', 'CH03.33':'Lô chưa xây dựng tại thời điểm khảo sát. Đối chiếu Hình PL4.1.', 'CH02.17':'Phiếu KS-02.15 ghi văn phòng cho thuê. Cần xác minh trước khi phân nhóm.', 'CH02.55':'TTC073 ghi nhận nhiều mặt tiền. Biển GINA ở phía phải ảnh.', 'CH02.38':'Ảnh chung theo danh mục. Chưa xác nhận riêng biển hiệu An Cafe.'})[cur]||''
+ $('p-src').innerHTML='<span class="tag g">Khảo sát 01–08/12/2026</span> '+formText(cur)+' · Nhóm rủi ro và vụ việc minh họa'
  $('p-id').innerHTML='<dt>Mã căn</dt><dd>'+cur+'</dd><dt>Dãy</dt><dd>'+U[cur].block+'</dd><dt>Đường / vị trí</dt><dd>'+esc(street.replace('\n',' · '))+'</dd><dt>Cơ sở, hoạt động</dt><dd>'+esc(name)+'</dd><dt>Chủ sở hữu</dt><dd>Chưa xác minh</dd><dt>Người thuê</dt><dd>Chưa xác minh</dd>'
- $('p-sub').textContent=U[cur].block+' · '+name+' · Nhóm '+U[cur].risk
+ $('p-sub').textContent=U[cur].block+' · '+name+(cur===vacant?'':' · Nhóm '+RISKTXT[U[cur].risk])
  box.innerHTML='<div class="albumHead"><h3>Ảnh thực địa · '+ids.length+' ảnh</h3><span>'+cur+'</span></div>'+(note?'<p class="notice">'+note+'</p>':'')+'<div class="shots">'+ids.map((id,i)=>'<button data-show="'+i+'"><img alt="'+id+'" src="'+pic(id)+'"><span>'+id+' · '+(extra.includes(id)?'Đối chiếu bổ sung':links[id].length>1?'Ảnh chung':'Xem ảnh')+'</span></button>').join('')+'</div>'
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{gallery=ids;showPic(+b.dataset.show)})
 }
@@ -1735,7 +1902,11 @@ function boot(x){$('print').textContent='In / PDF';$('who').title=online?'Máy c
   cur=user.units[0]
   for(const id of ['p-pick','k-unit','r-loc']){$(id).innerHTML=user.units.map(k=>'<option>'+esc(k)+'</option>').join('')}
  }
- }else{init();try{S=JSON.parse(localStorage.getItem('gg-v4'))||S}catch{}}
+ }else{
+ init();upgrade(S)
+ try{lastSaved=localStorage.getItem('gg-v4');if(lastSaved!==null)S=upgrade(JSON.parse(lastSaved))}
+ catch{storageBlocked=true;alert('Không đọc được dữ liệu đã lưu. Trang chỉ hiển thị dữ liệu mẫu và đã khóa ghi để bảo vệ bản cũ.')}
+ }
  hint();render();document.body.classList.remove('pending')
 }
 $('refresh').hidden=$('logout').hidden=!online;$('reset').hidden=online
