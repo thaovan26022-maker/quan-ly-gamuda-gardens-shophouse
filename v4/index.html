@@ -995,7 +995,7 @@ body.home{--paper:light-dark(#fff,#0e182b);--title:light-dark(#112951,#eef5ff);-
 <section class="view" id="v-theo-doi">
   <h2>Mỗi vụ việc: ở đâu, ai giữ, còn bao lâu</h2>
   <p class="lead">Sáu trạng thái theo Sơ đồ 3.8. Viền đỏ báo quá hạn, vàng báo chờ xác minh, nét đứt báo đã chuyển thẩm quyền.</p>
-<details class="range"><summary>Thời hạn đề xuất và điều kiện đóng vụ việc</summary><p>An toàn 4 giờ. Lưu thông, tiếp cận 8 giờ. Hình thức mặt tiền 30 ngày. Xác minh hoặc chuyển thẩm quyền 8 giờ. Tính từ lúc tiếp nhận theo giờ làm việc minh họa tại Việt Nam, thứ Hai đến thứ Sáu, 08–12 giờ và 13–17 giờ, chưa trừ ngày lễ. Hạn cũ của dữ liệu mẫu và bản ghi đã lưu được giữ riêng.</p><p>Đối chiếu ảnh trước và sau tại cùng vị trí. Người xác nhận phải khác người ghi nhận và phải ghi nội dung phản hồi.</p></details>
+<details class="range"><summary>Thời hạn đề xuất và điều kiện đóng vụ việc</summary><p>An toàn 4 giờ. Lưu thông, tiếp cận 8 giờ. Hình thức mặt tiền 30 ngày. Xác minh hoặc chuyển thẩm quyền 8 giờ. Tính từ lúc tiếp nhận theo giờ làm việc minh họa tại Việt Nam, thứ Hai đến thứ Sáu, 08–12 giờ và 13–17 giờ. Không tính cuối tuần, lễ, Tết và ngày nghỉ bù. Dùng lịch tuần 5 ngày, không hoán đổi thứ Bảy. Giữ nguyên hạn cũ đã ấn định. Lịch 2026–2027 theo phương án minh họa tại Hà Nội, 2028–2031 là dự kiến. Sau năm 2031 cần bổ sung ngày lễ âm lịch.</p><p>Đối chiếu ảnh trước và sau tại cùng vị trí. Người xác nhận phải khác người ghi nhận và phải ghi nội dung phản hồi.</p></details>
 
   <div class="filters">
     <div><label for="t-block">Dãy</label><select id="t-block"><option value="">Cả ba dãy</option><option>The ONE Central</option><option>The TWO Central</option><option>The THREE Central</option></select></div>
@@ -1113,12 +1113,48 @@ const TYPES=[
 const COLS=['Mới tiếp nhận','Đã xác minh','Đã phân công','Đang khắc phục','Chờ kiểm tra lại','Hoàn thành'];
 const vacant='CH03.33',limits=[4,8,240,8,8],limitName=['4 giờ','8 giờ','30 ngày','8 giờ','8 giờ']
 const hour=3600000,day=24*hour,tz=7*hour
-function deadline(at,type){
+// Vietnam local dates are represented here as UTC midnight after adding tz.
+// 2026 & 2027: five-day working week with no special workday exchanges.
+// Future lunar dates are estimates. Replace annual arrangements when published.
+const vnYearPlan={
+ 2025:['01-27','04-07','09-01'],
+ 2026:['02-16','04-26','09-01'],
+ 2027:['02-04','04-16','09-03'],
+ 2028:['01-24','04-04','09-01'],
+ 2029:['02-11','04-23','09-01'],
+ 2030:['02-01','04-12','09-01'],
+ 2031:['01-21','04-01','09-01']
+}
+const daysOff=new Map()
+function isWorkdate(start){
+ const date=new Date(start),year=date.getUTCFullYear()
+ if([0,6].includes(date.getUTCDay()))return false
+ if(!daysOff.has(year)){
+  const plan=vnYearPlan[year]
+  const dates=['01-01','04-30','05-01','09-02',plan?.[2]||'09-01']
+  if(year>=2026)dates.push('11-24')
+  if(year>=2027)dates.push('07-27')
+  if(plan)dates.push(plan[1])
+  const toDay=md=>Date.parse(year+'-'+md+'T00:00:00Z')
+  const off=new Set(dates.map(toDay))
+  if(plan)for(let i=0;i<5;i++)off.add(toDay(plan[0])+i*day)
+  for(const d of [...off].sort((a,b)=>a-b)){
+   if(![0,6].includes(new Date(d).getUTCDay()))continue
+   let next=d+day
+   while(off.has(next)||[0,6].includes(new Date(next).getUTCDay()))next+=day
+   off.add(next)
+  }
+  daysOff.set(year,off)
+ }
+ return !daysOff.get(year).has(start)
+}
+
+function deadline(at,type,withHolidays=true){
  let cursor=at+tz,remaining=limits[type]*hour
  if(!Number.isFinite(cursor)||!remaining)throw Error('Thiếu thời điểm hoặc loại vấn đề')
  for(let n=0;n<65;n++){
   const start=Math.floor(cursor/day)*day
-  if(![0,6].includes(new Date(start).getUTCDay()))for(const [a,b] of [[8,12],[13,17]]){
+  if(withHolidays?isWorkdate(start):![0,6].includes(new Date(start).getUTCDay()))for(const [a,b] of [[8,12],[13,17]]){
    cursor=Math.max(cursor,start+a*hour)
    const available=Math.max(0,start+b*hour-cursor)
    if(available>=remaining)return cursor+remaining-tz
@@ -1135,8 +1171,44 @@ const timeText=c=>c.flag==='moved'?'Đang chờ phản hồi':c.due==null?'Chưa
 function setDeadline(c,now){
  c.due=deadline(now,c.t);c.legacyDeadline=false;c.started=now
 }
+// Keep both original records. A superseded sample is a historical event,
+// never a second live ticket. Do not combine independent reports by address.
+function align55(state){
+ const first=state.cases.find(c=>c.id==='VV-2026-021'&&c.loc==='CH02.07'&&c.text==='Hàng hóa chiếm lối đi')
+ const repeat=state.cases.find(c=>c.id==='VV-2026-022'&&c.loc==='CH02.07'&&c.text==='Hàng hóa chiếm lối đi (tái diễn)')
+ if(repeat){
+  state.risk??={}
+  state.risk['CH02.07']='A'
+  if(first&&first.col===5&&!first.rep&&!first.history?.length){
+   repeat.continuationOf=first.id
+   first.continuedBy=repeat.id
+  }
+ }
+ for(const c of state.cases){
+  if(c.col===5||c.flag==='moved'||c.followed||c.legacyDeadline||!Number.isFinite(c.started)||!Number.isFinite(c.due))continue
+  // Only migrate deadlines generated by the previous automatic calendar.
+  if(c.due!==deadline(c.started,c.t,false))continue
+  const corrected=deadline(c.started,c.t)
+  if(corrected!==c.due){
+   ;(c.history??=[]).push({at:Date.now(),by:'Lịch làm việc',n:'Trừ ngày lễ và nghỉ bù. Hạn trước '+stamp(c.due)+' · hạn mới '+stamp(corrected),previousDue:c.due})
+   c.due=corrected
+  }
+ }
+ return state
+}
+const caseKey=c=>c.continuationOf||c.id
+const currentCases=()=>S.cases.filter(c=>!c.continuedBy)
+function firstCycle(c){
+ return c.continuationOf?S.cases.find(a=>a.id===c.continuationOf&&a.continuedBy===c.id):null
+}
+function firstLog(c){
+ const first=firstCycle(c)
+ if(!first)return ''
+ return '<p><b>'+esc(first.id)+'</b> · '+esc(stamp(first.open))+' · '+esc(first.text)+' · đã hoàn thành.</p><p>'+esc(stamp(c.open))+' · Mở lại do tái diễn. Mã tra cứu cũ '+esc(c.id)+' · chuyển nhóm A.</p>'+[first.before,first.fix,first.after].filter(Boolean).map(x=>image(x,'Lần đầu')).join('')
+}
+
 function upgrade(state){
- if(state.schema===55)return state
+ if(state.schema===55)return align55(state)
  if(state.schema!=null||!Array.isArray(state.cases))throw Error('Dữ liệu khác phiên bản')
  for(const c of state.cases){
   if(![0,1,2,3,4].includes(c.col))throw Error('Trạng thái chưa xác định')
@@ -1152,7 +1224,7 @@ function upgrade(state){
   if(c.ch==='Ứng dụng cư dân'){c.originalChannel=c.ch;c.ch='Kênh minh họa cũ'}
  }
  state.schema=55
- return state
+ return align55(state)
 }
 const isRepeat=c=>!!c.rep||/\(tái diễn\)/i.test(c.text)
 
@@ -1215,7 +1287,7 @@ const init=()=>{S={n:0,cases:[],checks:[],reports:[]};sample.forEach(a=>S.cases.
 
 const isLate=c=>c.col<5&&!c.followed&&c.due!=null&&c.due<Date.now()&&c.flag!=='moved'
 const unitOf=loc=>[...new Set([...loc.matchAll(/(CH0\d\.)\d\d(?:\/(\d\d))?/g)].flatMap(m=>m[2]?[m[0].split('/')[0],m[1]+m[2]]:[m[0]]))]
-function related(code){return S.cases.filter(c=>unitOf(c.loc).includes(code))}
+function related(code){return currentCases().filter(c=>unitOf(c.loc).includes(code))}
 function unitStatus(code,cases=related(code)){
  if(code===vacant)return 6
  if(cases.some(c=>c.col<5&&isRepeat(c)))return 5
@@ -1238,14 +1310,14 @@ const imgs={};
 
 // ---------- TỔNG QUAN
 const drawOv=()=>{
- const open=S.cases.filter(c=>c.col<5),late=open.filter(isLate),wait=open.filter(c=>c.flag==='wait');
+ const open=currentCases().filter(c=>c.col<5),late=open.filter(isLate),wait=open.filter(c=>c.flag==='wait');
  const hot={};open.forEach(c=>{const b=blockOf(c.loc);hot[b]=(hot[b]||0)+1});
  const top=Object.entries(hot).sort((a,b)=>b[1]-a[1])[0];
  $('ov-title').textContent=top?top[0]+' có nhiều vụ việc mở nhất ('+top[1]+'/'+open.length+')':'Không có vụ việc đang mở';
  $('chart').innerHTML=BLOCKS.map(b=>'<div><span>'+b.n+'</span><i><em style="width:'+100*(hot[b.n]||0)/Math.max(1,...Object.values(hot))+'%"></em></i><b>'+(hot[b.n]||0)+'</b></div>').join('');
  $('ov-kpi').innerHTML=[[UNITS.length,'lô đất'],[open.length,'vụ việc đang mở'],[late.length,'quá hạn','red'],[wait.length,'chờ xác minh trách nhiệm'],[UNITS.filter(u=>u.risk==='A').length,'vị trí nhóm A']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  const al=[...late.map(c=>[c,timeText(c)+(c.flag==='wait'?' · Chờ xác minh trách nhiệm':'')]),...wait.filter(c=>!isLate(c)).map(c=>[c,'Chờ xác minh trách nhiệm']),...open.filter(c=>c.flag==='moved').map(c=>[c,'Đã chuyển UBND phường, chờ phản hồi'])];
- $('ov-alert').innerHTML=al.length?al.map(([c,w])=>`<li><button class="jump">${esc(c.id)}</button> · ${esc(c.loc)}<br><span class="tag ${w.startsWith('Quá')?'':'a'}">${esc(w)}</span> ${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">Phụ trách: ${esc(holder(c.t,c.col))}</span></li>`).join(''):'<li>Không có vụ việc cần chú ý.</li>';drawDirectory()};
+ $('ov-alert').innerHTML=al.length?al.map(([c,w])=>`<li><button class="jump">${esc(caseKey(c))}</button> · ${esc(c.loc)}<br><span class="tag ${w.startsWith('Quá')?'':'a'}">${esc(w)}</span> ${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">Phụ trách: ${esc(holder(c.t,c.col))}</span></li>`).join(''):'<li>Không có vụ việc cần chú ý.</li>';drawDirectory()};
 // ---------- HỒ SƠ
 $('p-pick').innerHTML=BLOCKS.map(b=>`<optgroup label="${b.n}">${UNITS.filter(u=>u.block===b.n).map(u=>`<option>${u.code}</option>`).join('')}</optgroup>`).join('');
 const RISKTXT={A:'A · 1 lần/tuần',B:'B · 2 lần/tháng',C:'C · 1 lần/tháng','—':'Chưa xây dựng'};
@@ -1253,7 +1325,7 @@ const RISKTXT={A:'A · 1 lần/tuần',B:'B · 2 lần/tháng',C:'C · 1 lần/t
 const drawProf=()=>{const u=U[cur];$('p-pick').value=cur;$('p-code').textContent=u.code;
  $('p-sub').textContent=u.block+(u.corner?' · căn góc':'')+' · nhóm rủi ro '+RISKTXT[u.risk];
  const uv='<span class="unv">Chưa xác minh</span>',nd='<span class="na">Chưa có dữ liệu</span>';
- const cs=S.cases.filter(c=>unitOf(c.loc).includes(cur)),ks=S.checks.filter(k=>k.unit===cur);
+ const cs=currentCases().filter(c=>unitOf(c.loc).includes(cur)),ks=S.checks.filter(k=>k.unit===cur);
  if(u.real){
   $('p-src').innerHTML='<span class="tag g">Dữ liệu khảo sát thực tế</span> Phiếu KS-02.46, ảnh TTC073. Ô màu vàng là trường chưa xác minh; phần quá trình quản lý gần như trống, đúng với thực trạng hồ sơ xử lý chưa được lưu trữ (Chương 2).';
   $('p-id').innerHTML=`<dt>Mã căn</dt><dd>CH02.55</dd><dt>Dãy</dt><dd>The TWO Central</dd><dt>Vị trí</dt><dd>Căn góc</dd><dt>Đơn vị sử dụng</dt><dd>Gina Kids, khu vui chơi trẻ em</dd><dt>Chủ sở hữu</dt><dd>${uv}</dd><dt>Người thuê</dt><dd>${uv}</dd>`;
@@ -1265,7 +1337,7 @@ const drawProf=()=>{const u=U[cur];$('p-pick').value=cur;$('p-code').textContent
   $('p-now').innerHTML=`<dt>Lần kiểm tra gần nhất</dt><dd>${ks.length?dstr(new Date(ks[0].at)):'Chưa có bản ghi trên công cụ'}</dd><dt>Vụ việc đang mở</dt><dd>${cs.filter(c=>c.col<5).length}</dd><dt>Tổng vụ việc</dt><dd>${cs.length}</dd>`;
   $('p-doc').innerHTML=`<dt>Bản vẽ thiết kế</dt><dd>${nd}</dd><dt>Quy chế áp dụng</dt><dd>${uv}</dd><dt>Mã vị trí</dt><dd>VT-${u.code}-MT${u.corner?', VT-'+u.code+'-MB':''}</dd>`;
  }
- const ev=[...cs.map(c=>({at:c.open,t:`${c.id}: ${c.text}`,s:COLS[c.col]+(isLate(c)?', quá hạn':''),bad:c.col<5})),...ks.map(k=>({at:k.at,t:`Kiểm tra ${k.type.toLowerCase()}: ${k.fail} mục không đạt, ${k.nk} chưa đủ căn cứ`,s:k.by,bad:k.fail>0}))].sort((a,b)=>b.at-a.at);
+ const ev=[...cs.map(firstCycle).filter(Boolean).map(c=>({at:c.open,t:`${c.id}: ${c.text}`,s:'Hoàn thành · lần đầu',bad:false})),...cs.map(c=>({at:c.open,t:`${caseKey(c)}: ${c.text}`,s:COLS[c.col]+(isLate(c)?', quá hạn':''),bad:c.col<5})),...ks.map(k=>({at:k.at,t:`Kiểm tra ${k.type.toLowerCase()}: ${k.fail} mục không đạt, ${k.nk} chưa đủ căn cứ`,s:k.by,bad:k.fail>0}))].sort((a,b)=>b.at-a.at);
  $('p-hist').innerHTML=ev.length?ev.map(e=>`<li class="${e.bad?'bad':''}"><time>${dstr(new Date(e.at))}</time>${esc(e.t)}<br><span style="font-size:13px;color:var(--mute)">${esc(e.s)}</span></li>`).join(''):'<li><span class="na">Chưa có lượt kiểm tra, đăng ký hay vụ việc nào được ghi trên công cụ.</span></li>'};
 $('p-pick').addEventListener('change',e=>{cur=selected=e.target.value;syncFilters();drawProf();decorate()});
 $('p-check').addEventListener('click',()=>{if(val('k-unit')!==cur){$('k-unit').value=cur;$('k-unit').onchange()}location.hash='kiem-tra'});
@@ -1276,7 +1348,7 @@ const unitOpts=UNITS.map(u=>`<option>${u.code}</option>`).join('');
 $('k-unit').innerHTML=unitOpts;$('k-unit').querySelectorAll('option').forEach(o=>o.disabled=o.value===vacant);
 let K={};
 const drawK=()=>{const u=$('k-unit').value;$('k-head').textContent='Kiểm tra '+u;$('k-meta').textContent=dstr(today)+' · '+U[u].block+' · nhóm '+RISKTXT[U[u].risk];
- const last=S.cases.filter(c=>unitOf(c.loc).includes(u)).sort((a,b)=>b.open-a.open)[0];
+ const last=currentCases().filter(c=>unitOf(c.loc).includes(u)).sort((a,b)=>b.open-a.open)[0];
  $('k-last').innerHTML=last?`Lần trước: <b>${esc(last.text)}</b> (${esc(COLS[last.col])}). Cần xem lại khi kiểm tra.`:'Lịch sử căn: chưa có vụ việc nào được ghi nhận.';
  $('k-items').innerHTML=ITEMS.map((it,i)=>{const v=K[i]||{};return `<div class="ck"><div class="q">${it.q}<span class="k">${it.k}</span></div><div class="seg" role="group" aria-label="${it.q}">${[['ok','Đạt'],['no','Không đạt'],['nk','Chưa đủ căn cứ']].map(([k,l])=>`<button type="button" class="${k}" data-i="${i}" data-k="${k}" aria-pressed="${v.s===k}">${l}</button>`).join('')}</div>${v.s==='no'?`<div class="photo"><label for="k-img${i}">Ảnh bắt buộc · lưu theo phiếu và mã căn</label><input type="file" accept="image/*" id="k-img${i}" data-i="${i}">${imgs['k'+i]?`<img alt="Ảnh hiện trạng" src="${imgs['k'+i]}">`:''}${v.img?'':'<div class="need">Chưa có ảnh: không lưu được phiếu.</div>'}</div>`:''}</div>`}).join('')};
 $('k-items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const i=b.dataset.i;K[i]={...(K[i]||{}),s:b.dataset.k};drawK()});
@@ -1289,7 +1361,7 @@ $('r-type').innerHTML=TYPES.map((t,i)=>`<option value="${i}">${t.k}</option>`).j
 const hint=()=>{const t=TYPES[$('r-type').value];$('r-hint').innerHTML=`Mức ảnh hưởng: <b>${t.lv}</b>. Gợi ý đầu mối: <b>${t.who}</b>.<br>${t.req}.`};
 $('r-type').addEventListener('change',hint);
 $('r-loc').addEventListener('change',()=>{if($('r-loc').value.startsWith('VT-')&&$('r-loc').value.includes('/')){$('r-type').value=4;hint()}});
-const drawR=()=>{const cs=S.reports.map(id=>S.cases.find(c=>c.id===id)).filter(Boolean);$('r-log').innerHTML=cs.length?cs.map(c=>`<li><b>${esc(c.id)}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">${esc(c.ch)} · ${esc(TYPES[c.t].k)} · ${esc(COLS[c.col])}</span></li>`).join(''):'<li><span class="na">Chưa có phản ánh mới trong phiên này.</span></li>'};
+const drawR=()=>{const cs=S.reports.map(id=>S.cases.find(c=>c.id===id)).filter(Boolean);$('r-log').innerHTML=cs.length?cs.map(c=>`<li><b>${esc(caseKey(c))}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br><span style="font-size:13px;color:var(--mute)">${esc(c.ch)} · ${esc(TYPES[c.t].k)} · ${esc(COLS[c.col])}</span></li>`).join(''):'<li><span class="na">Chưa có phản ánh mới trong phiên này.</span></li>'};
 
 // ---------- THEO DÕI
 function actionsFor(c){
@@ -1305,25 +1377,25 @@ function clockLabel(c){
  if(c.col===5)return 'Đã đóng'+(c.done?' · '+dstr(new Date(c.done)):' · dữ liệu mẫu')+(c.conf?' · '+esc(c.conf):'')
  if(c.followed)return 'Đã nhận phản hồi · chờ kiểm tra lại'
  if(c.flag==='moved')return 'Đã chuyển UBND phường Hoàng Mai'+(c.transferred?' · '+stamp(c.transferred):'')+' · theo dõi đến khi có phản hồi'
- return (c.flag==='wait'?'Chờ xác minh trách nhiệm<br>':'')+(c.legacyDeadline?'Hạn cũ':c.t===3?'Hạn chuyển':c.t===4?'Hạn xác minh':'Hạn xử lý')+' · '+stamp(c.due)+'<br>'+timeText(c)+(isLate(c)?' · Cảnh báo Trưởng Ban quản lý':'')
+ return (c.flag==='wait'?'Chờ xác minh trách nhiệm<br>':'')+(c.legacyDeadline?'Hạn cũ':c.t===3?'Hạn chuyển':c.t===4?'Hạn xác minh':'Hạn xử lý')+' · '+stamp(c.due)+(localDate(c.due).slice(0,4)>'2027'?' · Lịch dự kiến':'')+'<br>'+timeText(c)+(isLate(c)?' · Cảnh báo Trưởng Ban quản lý':'')
 }
 const drawBoard=()=>{const fb=$('t-block').value,q=$('t-q').value.trim().toUpperCase()
- const cs=S.cases.filter(c=>(!fb||blockOf(c.loc)===fb)&&(!q||c.id.includes(q)||c.loc.toUpperCase().includes(q)))
+ const cs=currentCases().filter(c=>(!fb||blockOf(c.loc)===fb)&&(!q||caseKey(c).includes(q)||c.id.includes(q)||c.loc.toUpperCase().includes(q)))
  $('board').innerHTML=COLS.map((n,ci)=>{
   const list=cs.filter(c=>c.col===ci).sort((a,b)=>(isLate(b)-isLate(a))||a.open-b.open)
-  return `<div class="col"><h3><span>${n}</span><span>${list.length}</span></h3>${list.map(c=>`<div class="case ${isLate(c)?'late':c.flag==='wait'?'wait':c.flag==='moved'?'moved':''}"><b>${esc(c.id)}</b> · ${esc(TYPES[c.t].k)}<div class="m">${esc(c.loc)} · ${esc(c.ch)}</div>${esc(c.text)}<div class="m" style="margin-top:6px">Phụ trách: <b>${esc(holder(c.t,c.col))}</b><br><span data-clock="${c.id}">${clockLabel(c)}</span></div>${detail(c)}<div class="acts">${actionsFor(c)}</div></div>`).join('')||'<p class="na">Trống</p>'}</div>`
+  return `<div class="col"><h3><span>${n}</span><span>${list.length}</span></h3>${list.map(c=>`<div class="case ${isLate(c)?'late':c.flag==='wait'?'wait':c.flag==='moved'?'moved':''}"><b>${esc(caseKey(c))}</b> · ${esc(TYPES[c.t].k)}<div class="m">${esc(c.loc)} · ${esc(c.ch)}</div>${esc(c.text)}<div class="m" style="margin-top:6px">Phụ trách: <b>${esc(holder(c.t,c.col))}</b><br><span data-clock="${c.id}">${clockLabel(c)}</span></div>${detail(c)}<div class="acts">${actionsFor(c)}</div></div>`).join('')||'<p class="na">Trống</p>'}</div>`
  }).join('')
 }
 
 ['t-block','t-q'].forEach(i=>$(i).addEventListener('input',drawBoard));
 let dc=null;
-const openDlg=c=>{dc=c;$('d-p').innerHTML=`<b>${esc(c.id)}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br>Người ghi nhận: <b>${esc(c.rec)}</b>`;$('d-who').innerHTML=STAFF.map(s=>`<option>${s}</option>`).join('');$('d-who').value=c.rec;$('d-img').value='';$('d-msg').innerHTML='';$('dlg').classList.add('on');$('d-who').focus()};
+const openDlg=c=>{dc=c;$('d-p').innerHTML=`<b>${esc(caseKey(c))}</b> · ${esc(c.loc)}<br>${esc(c.text)}<br>Người ghi nhận: <b>${esc(c.rec)}</b>`;$('d-who').innerHTML=STAFF.map(s=>`<option>${s}</option>`).join('');$('d-who').value=c.rec;$('d-img').value='';$('d-msg').innerHTML='';$('dlg').classList.add('on');$('d-who').focus()};
 const closeDlg=()=>{$('dlg').classList.remove('on');dc=null};
 $('d-no').addEventListener('click',closeDlg);
 $('dlg').addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
 const bars=(rows,red)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="br"><span>${esc(r[0])}</span><div class="tr"><div class="fl ${red&&red(r)?'r':''}" style="width:${r[1]/mx*100}%"></div></div><span class="n">${r[1]}</span></div>`).join('')};
-const drawStats=()=>{const cs=S.cases,open=cs.filter(c=>c.col<5),late=open.filter(isLate),done=cs.filter(c=>c.col===5);
- const per={};cs.filter(isRepeat).forEach(c=>unitOf(c.loc).forEach(u=>per[u]=(per[u]||0)+(c.rep||1)));const rep=Object.entries(per);
+const drawStats=()=>{const cs=currentCases(),open=cs.filter(c=>c.col<5),late=open.filter(isLate),done=cs.filter(c=>c.col===5);
+ const per={};cs.filter(isRepeat).forEach(c=>unitOf(c.loc).forEach(u=>per[u]=(per[u]||0)+(c.rep||0)+(/\(tái diễn\)/i.test(c.text)?1:0)));const rep=Object.entries(per);
 
  $('s-title').textContent=late.length?late.length+' trong '+open.length+' vụ việc đang mở đã quá hạn':'Không có vụ việc quá hạn';
  $('s-kpi').innerHTML=[[cs.length,'vụ việc phát sinh'],[open.length,'đang xử lý'],[done.length,'hoàn thành'],[late.length,'quá hạn','red'],[rep.length,'vị trí tái diễn']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
@@ -1658,7 +1730,7 @@ async function jpeg(f){
  return c.toDataURL('image/jpeg',.72)
 }
 const val=id=>$(id).value
-const run=fn=>async e=>{e.preventDefault();try{await fn(e)}catch(err){toast(err.message);if($('dlg').classList.contains('on'))$('d-msg').textContent=err.message}}
+const run=fn=>async e=>{if(e.type==='click'&&e.target.closest('summary'))return;e.preventDefault();try{await fn(e)}catch(err){toast(err.message);if($('dlg').classList.contains('on'))$('d-msg').textContent=err.message}}
 $('k-items').onchange=run(async e=>{const i=e.target.dataset.i,f=e.target.files?.[0],ref=K;if(!f)return;const img=await jpeg(f);if(K!==ref)return;imgs['k'+i]=img;K[i].img=img;drawK()})
 $('k-save').onclick=run(async()=>{
  const ids=await commit({op:'check',loc:val('k-unit'),items:ITEMS.map((_,i)=>K[i]||{}),type:val('k-type'),note:val('k-note')})
@@ -1687,12 +1759,12 @@ await commit({...cmd(c,el.dataset.fix?'fix':'before'),img:await jpeg(el.files[0]
 }))
 $('d-ok').onclick=run(async()=>{await commit({...cmd(dc,'done'),img:await jpeg($('d-img').files[0]),w:val('d-who'),response:val('response')});closeDlg()})
 function image(v,label){return v?'<img tabindex="0" class="proof" alt="'+esc(label)+'" title="'+esc(label)+'" src="'+esc(v)+'">':''}
-function detail(c){return '<details><summary>Nhật ký và ảnh</summary>'+[c.before&&'Trước'+image(c.before,'Trước'),c.fix&&'Khắc phục'+image(c.fix,'Khắc phục'),c.after&&'Sau'+image(c.after,'Sau')].filter(Boolean).join('<br>')+(c.archive||[]).map((v,i)=>'<p>Lần trước '+(i+1)+' · '+esc(v.response||'')+'</p>'+[v.before,v.fix,v.after].filter(Boolean).map(x=>image(x,'Ảnh lưu')).join('')).join('')+(c.contact?'<p>Liên hệ · '+esc(c.contact)+'</p>':'')+(c.history||[]).map(h=>'<p>'+new Date(h.at).toLocaleString('vi-VN')+' · '+esc(h.by)+'<br>'+esc(h.n)+'</p>').join('')+(!c.before&&c.col<5&&(!online||['tb','tn'].includes(user?.role))?'<label>Thêm ảnh trước<input type="file" accept="image/*" data-before="'+c.id+'"></label>':'')+'</details>'}
+function detail(c){return '<details><summary>Nhật ký và ảnh</summary>'+firstLog(c)+[c.before&&'Trước'+image(c.before,'Trước'),c.fix&&'Khắc phục'+image(c.fix,'Khắc phục'),c.after&&'Sau'+image(c.after,'Sau')].filter(Boolean).join('<br>')+(c.archive||[]).map((v,i)=>'<p>Lần trước '+(i+1)+' · '+esc(v.response||'')+'</p>'+[v.before,v.fix,v.after].filter(Boolean).map(x=>image(x,'Ảnh lưu')).join('')).join('')+(c.contact?'<p>Liên hệ · '+esc(c.contact)+'</p>':'')+(c.history||[]).map(h=>'<p>'+new Date(h.at).toLocaleString('vi-VN')+' · '+esc(h.by)+'<br>'+esc(h.n)+'</p>').join('')+(!c.before&&c.col<5&&(!online||['tb','tn'].includes(user?.role))?'<label>Thêm ảnh trước<input type="file" accept="image/*" data-before="'+c.id+'"></label>':'')+'</details>'}
 function decorate(){showAlbum();document.body.classList.toggle('admin',!online||['tb','tn'].includes(user?.role));registrations();
  const r=val('role'),tabs=ROLES[r].tabs;document.querySelectorAll('[data-u]').forEach(b=>b.disabled=!tabs.includes('ho-so'))
  $('p-check').hidden=cur===vacant||!tabs.includes('kiem-tra');$('p-report').hidden=!tabs.includes('phan-anh')
  $('fig').hidden=cur!=='CH02.55'
- $('extras').innerHTML=S.cases.filter(c=>c.loc===cur).map(c=>'<div><b>'+c.id+' · '+COLS[c.col]+'</b>'+(['cs','nt'].includes(r)&&c.col===3&&!c.flag?'<label>Báo đã khắc phục · Chọn ảnh để gửi<input type="file" accept="image/*" data-fix="'+c.id+'"></label>':'')+detail(c)+'</div>').join('')+S.checks.filter(k=>k.unit===cur).map(k=>'<p>'+esc(k.type)+' · '+esc(k.note||'')+'</p>'+(k.items||[]).map((v,i)=>ITEMS[i].q+' · '+({ok:'Đạt',no:'Không đạt',nk:'Chưa đủ căn cứ'})[v.s]+image(v.img,ITEMS[i].q)).join('<br>')).join('')
+ $('extras').innerHTML=currentCases().filter(c=>c.loc===cur).map(c=>'<div><b>'+esc(caseKey(c))+' · '+COLS[c.col]+'</b>'+(['cs','nt'].includes(r)&&c.col===3&&!c.flag?'<label>Báo đã khắc phục · Chọn ảnh để gửi<input type="file" accept="image/*" data-fix="'+c.id+'"></label>':'')+detail(c)+'</div>').join('')+S.checks.filter(k=>k.unit===cur).map(k=>'<p>'+esc(k.type)+' · '+esc(k.note||'')+'</p>'+(k.items||[]).map((v,i)=>ITEMS[i].q+' · '+({ok:'Đạt',no:'Không đạt',nk:'Chưa đủ căn cứ'})[v.s]+image(v.img,ITEMS[i].q)).join('<br>')).join('')
  $('extras').hidden=!$('extras').innerHTML
  document.querySelectorAll('#board [data-done]').forEach(b=>b.hidden=r!=='tb')
  
@@ -1739,7 +1811,7 @@ function filtered(){
  $('rangeHead').textContent=from&&to&&from>to?'Ngày bắt đầu phải trước hoặc bằng ngày kết thúc':'Loại vấn đề và thời gian'+(active?' · Đang lọc':'')
  return UNITS.filter(u=>{
   if(!canSee(u.code)||!u.code.startsWith(val('f-row'))||r&&r!==u.risk||q&&!keyText(u.code).includes(q))return false
-  const cs=related(u.code).filter(c=>(!t||String(c.t)===t)&&[c.open,c.reopened].some(at=>at&&(!from||localDate(at)>=from)&&(!to||localDate(at)<=to)))
+  const cs=related(u.code).filter(c=>(!t||String(c.t)===t)&&[c.open,c.reopened,firstCycle(c)?.open].some(at=>at&&(!from||localDate(at)>=from)&&(!to||localDate(at)<=to)))
   if(active&&!cs.length)return false
   if(!s)return true
   if(s==='0'||s==='6')return s===String(unitStatus(u.code))
